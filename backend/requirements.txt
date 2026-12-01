@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy>=2
+psycopg2-binary
+python-dotenv
+ultralytics
+opencv-python
+numpy
+torch
