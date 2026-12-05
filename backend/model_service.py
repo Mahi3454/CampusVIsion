@@ -187,7 +187,7 @@ class RealtimeHeadcount:
                         timestamp = time.time()
                         for camera in targets:
                             room_count = min(count, camera["capacity"])
-                            on_detection(camera, room_count, timestamp)
+                            on_detection(camera, room_count, timestamp, jpeg)
                             with self._lock:
                                 self._frames[camera["id"]] = jpeg
                                 self._states[camera["id"]].update(
