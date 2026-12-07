@@ -1,0 +1,2079 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setstretch{1.15}
+\setlength{\parindent}{1.5em}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% ---------- Header / footer ----------
+\newcommand{\reporttitle}{Automated Classroom Attendance
+    Verification Using Video-Based Face Matching}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\MakeUppercase{\leftmark}}
+\fancyfoot[L]{\small\reporttitle}
+\fancyfoot[R]{\small\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\small\thepage}
+}
+
+% ---------- Chapter heading style ----------
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{20pt}{30pt}
+
+% ---------- Helper macro for signature tables ----------
+\newcommand{\signaturetable}{%
+  \begin{center}
+  \renewcommand{\arraystretch}{1.9}
+  \begin{tabular}{|p{5.2cm}|p{3.4cm}|p{4.4cm}|}
+    \hline
+    \textbf{Name of Candidate} & \textbf{Roll No.} & \textbf{Signature} \\
+    \hline
+    Arpita Singh   & 231071005 & \\ \hline
+    Esha Bidkar & 231071009 & \\ \hline
+    Sarakshi Mamodia    & 231071056 & \\ \hline
+    Mahima Sonawane      & 231071071 & \\ \hline
+  \end{tabular}
+  \end{center}
+}
+
+\begin{document}
+
+% =====================================================================
+% COVER PAGE — FITTED ON ONE PAGE
+% =====================================================================
+\pagenumbering{gobble}
+
+\begin{titlepage}
+    \centering
+    \thispagestyle{empty}
+
+    \vspace*{0.3cm}
+
+    {\large\bfseries
+    Stage II Report\\[0.1cm]
+    on\par}
+
+    \vspace{0.3cm}
+
+    {\LARGE\bfseries
+    Automated Classroom Attendance\\
+    Verification Using Video-Based Face Matching\par}
+
+    \vspace{0.9cm}
+
+    {\normalsize\bfseries
+    Submitted\\[0.1cm]
+    in partial fulfillment of the requirements for the degree of\\[0.1cm]
+    Bachelor of Technology in\\
+    Computer Engineering\par}
+
+    \vspace{1.5cm}
+
+    {\bfseries\itshape by\par}
+    \vspace{0.30cm}
+
+    {\normalsize
+    \textbf{Arpita Singh} (231071005)\\[0.05cm]
+    \textbf{Esha Bidkar} (231071009)\\[0.05cm]
+    \textbf{Sarakshi Mamodia} (231071056)\\[0.05cm]
+    \textbf{Mahima Sonawane} (231071071)\par}
+
+    \vspace{0.5cm}
+
+    Under the Guidance of\\[0.1cm]
+    {\bfseries Dr. Mahesh R. Shirole\par}
+
+    \vspace{1.5cm}
+
+    % Place vjti_logo.png in the same folder as this .tex file
+    \IfFileExists{vjti_logo.png}
+        {\includegraphics[height=2.2cm]{vjti_logo.png}}
+        {\fbox{\parbox[c][2.2cm][c]{2.5cm}
+        {\centering\small VJTI Logo}}}
+
+    \vspace{0.8cm}
+
+    {\small
+    DEPARTMENT OF COMPUTER ENGINEERING AND INFORMATION TECHNOLOGY\\[0.1cm]
+    {\large\bfseries VEERMATA JIJABAI TECHNOLOGICAL INSTITUTE}\\[0.05cm]
+    (An Autonomous Institute Affiliated to Mumbai University)\\
+    (Central Technological Institute, Maharashtra State)\\
+    Matunga, MUMBAI -- 400019\\[0.15cm]
+    \textbf{A.Y. 2025--2026}\par}
+
+\end{titlepage}
+\clearpage
+
+% =====================================================================
+% FRONT MATTER (roman numerals)
+% =====================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ---------- Statement of Candidate ----------
+\chapter*{STATEMENT OF CANDIDATE}
+\markboth{Statement of Candidate}{Statement of Candidate}
+
+We, the undersigned candidates, hereby declare that the project work entitled
+``\textbf{Automated Classroom Attendance Verification Using Video-Based Face
+Matching}''
+submitted in partial fulfillment of the requirements for the award of the degree of
+Bachelor of Technology in Computer Engineering, is a record of our original work
+carried out during the academic year 2025--2026.
+
+We further declare that the contents of this report are based on our genuine efforts
+and have not been submitted to any other institute or university for the award of any
+degree or diploma. All sources of information used in this project have been duly
+acknowledged, and no part of this work has been copied or plagiarised from existing
+literature without proper citation.
+
+\vspace{0.5cm}
+\signaturetable
+\vspace{0.5cm}
+
+% TODO: Verify submission dates across all front-matter pages before final printing
+\noindent Date: 08/04/2026\\
+Place: VJTI, Mumbai
+
+\clearpage
+
+% ---------- Approval Sheet ----------
+\chapter*{APPROVAL SHEET}
+\markboth{Approval Sheet}{Approval Sheet}
+
+This is to certify that the project report entitled
+``\textbf{Automated Classroom Attendance Verification Using Video-Based Face Matching}''
+submitted by the following candidates in partial fulfillment of the requirements for
+the award of the degree of Bachelor of Technology in Computer Engineering is approved.
+
+The project work has been carried out under the supervision of
+\textbf{Dr.\ Mahesh R.\ Shirole}, Department of Computer Engineering and Information
+Technology, Veermata Jijabai Technological Institute (VJTI), Mumbai.
+
+The report has been examined and is hereby approved as meeting the requirements
+prescribed by the institute.
+
+\vspace{0.4cm}
+\signaturetable
+\vspace{0.8cm}
+
+\noindent
+\begin{tabular}{p{7cm}p{7cm}}
+  \textbf{Dr.\ Mahesh R.\ Shirole} & \\
+  Project Guide & Examiner \\[1.4cm]
+  Examiner & Examiner \\
+\end{tabular}
+
+\vspace{0.6cm}
+\noindent Place: Veermata Jijabai Technological Institute, Mumbai.\\
+Date: 21/10/2026
+
+\clearpage
+
+% ---------- Certificate ----------
+\chapter*{CERTIFICATE}
+\markboth{Certificate}{Certificate}
+
+This is to certify that the project entitled
+``\textbf{Automated Classroom Attendance Verification Using Video-Based Face Matching}''
+submitted by the following students has been carried out under the supervision of
+\textbf{Dr.\ Mahesh R.\ Shirole}, Department of Computer Engineering and Information
+Technology, Veermata Jijabai Technological Institute (VJTI), Mumbai, in partial
+fulfillment of the requirements for the award of the degree of Bachelor of Technology
+in Computer Engineering for the academic year 2025--2026.
+
+The work embodied in this project report is original and has not been submitted to any
+other institute or university for the award of any degree or diploma.
+
+\vspace{0.4cm}
+\signaturetable
+\vspace{0.8cm}
+
+\noindent
+\begin{tabular}{p{7cm}p{7cm}}
+  \textbf{Dr.\ Mahesh R.\ Shirole} & \\
+  Project Guide & Examiner \\[1.4cm]
+  Examiner & Examiner \\
+\end{tabular}
+
+\vspace{0.6cm}
+\begin{flushright}
+College Seal/Stamp
+\end{flushright}
+
+\noindent Place: Veermata Jijabai Technological Institute, Mumbai.\\
+Date: 07/12/2026
+
+\clearpage
+
+% ---------- Acknowledgement ----------
+\chapter*{ACKNOWLEDGEMENT}
+\markboth{Acknowledgement}{Acknowledgement}
+
+We would like to express our sincere gratitude to our project guide,
+Dr.\ Mahesh R.\ Shirole, Department of Computer Engineering and Information
+Technology, VJTI Mumbai, for his continuous support, valuable guidance, and
+encouragement throughout the course of this project. His insightful feedback and
+constructive suggestions were instrumental in shaping the direction and outcome of
+our work.
+
+We are also grateful to the Head of the Department of Computer Engineering and
+Information Technology for providing us with the necessary facilities, resources,
+and an environment conducive to learning and research.
+
+We extend our thanks to all faculty members and staff of the department for their
+help and cooperation during the project development.
+
+We would also like to acknowledge our peers and friends for their constant support,
+collaboration, and motivation throughout this journey.
+
+Finally, we express our heartfelt gratitude to our families for their unwavering
+encouragement, patience, and belief in us, which gave us the strength to complete this
+project successfully.
+
+\vspace{0.5cm}
+\signaturetable
+\vspace{0.4cm}
+
+\noindent Date: 07/12/2026\\
+Place: VJTI, Mumbai
+
+\clearpage
+
+% ---------- Abstract ----------
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+
+Attendance and classroom occupancy monitoring are essential parts of academic
+administration. Traditional methods of recording attendance are time-consuming,
+require manual effort, and are prone to human error and proxy entries. This
+project, titled \textit{Automated Classroom Attendance Verification Using
+Video-Based Face Matching}, investigates and builds a video-based classroom
+monitoring and attendance verification pipeline.
+
+In the implemented Stage~II system (\textbf{CampusVision}), live classroom
+Real-Time Streaming Protocol (RTSP) camera feeds are sampled at configurable
+intervals using sparse temporal sampling. Each sampled frame is split into four
+overlapping tiles and processed with a YOLOv8-Face detector (\texttt{yolov8l-face}),
+followed by Non-Maximum Suppression (NMS), to accurately count students even
+when back-row faces occupy only a few pixels. Detected headcounts are persisted
+in a PostgreSQL database organised by department, classroom, and scheduled
+lecture time slot, and visualised through a FastAPI and React web portal with
+live annotated camera previews, occupancy analytics, and CSV exports.
+
+Alongside the deployed headcount system, four detection pipelines (MTCNN,
+MTCNN with FaceNet embeddings, RetinaFace, and YOLOv8-Face) are evaluated on
+classroom video frames. Building on this foundation, the report also presents
+the design of the identity-matching extension—combining facial embeddings,
+one-to-one bipartite matching, and multi-frame temporal verification—to move
+from privacy-preserving classroom headcount monitoring to full identity-level
+attendance verification.
+
+\clearpage
+% =====================================================================
+% TABLE OF CONTENTS / INDEX
+% =====================================================================
+
+\tableofcontents
+\clearpage
+
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+
+% =====================================================================
+% CHAPTER 1: SYNOPSIS
+% =====================================================================
+\chapter{Synopsis}
+
+\section{Introduction}
+
+The tracking of student attendance and classroom occupancy is a routine but
+important administrative task in educational institutions. Attendance records
+serve as an indicator of student engagement, support academic compliance
+requirements, and are frequently examined during institutional audits. In most
+classrooms today, attendance is still taken by calling out names or circulating
+a sign-in sheet. These methods take away valuable teaching time, are prone to
+human error, and can be easily misused through proxy attendance, where one
+student marks the presence of another.
+
+Technology-based alternatives such as RFID cards, biometric fingerprint scanners
+and QR-code check-ins reduce some of these problems, but they introduce others.
+They require dedicated hardware, need every student to interact with a device,
+can create queues at the classroom entrance, and still allow a card or code to
+be shared with an absent friend. Camera-based visual monitoring is an attractive
+alternative because it is contactless, does not require student cooperation, and
+can leverage cameras already installed in classrooms.
+
+Recent progress in computer vision and deep learning has made face detection
+and recognition accurate enough to be applied outside controlled settings.
+Modern face detectors can locate faces in crowded scenes, and deep neural
+networks can convert a face image into a compact numerical vector, called an
+embedding, such that images of the same person lie close together while images
+of different people lie far apart.
+
+Applying these techniques to a real classroom, however, is considerably harder
+than applying them to a posed photograph. A classroom is an \emph{unconstrained}
+environment: students look down at notes, turn their heads, sit at different
+distances from the camera, partially hide one another, and are lit unevenly.
+Faces at the back of the room may occupy only a few pixels. Recognising each
+face independently in each frame leads to duplicated identity assignments and
+false presences from momentary detections, while processing every video frame
+continuously is computationally wasteful.
+
+This project addresses these challenges in two connected parts. First, we
+evaluate four face-detection pipelines on classroom video and build
+\textbf{CampusVision}, a working full-stack system that connects to live
+classroom RTSP camera streams, applies sparse temporal sampling and tiled
+YOLOv8-Face detection with Non-Maximum Suppression (NMS), stores time-slot
+headcounts in PostgreSQL, and presents live occupancy, annotated frames,
+historical records, and analytics on a React web dashboard. Second, we define
+the identity-verification extension—using face embeddings, bipartite matching,
+and multi-frame temporal verification—to extend the headcount pipeline into
+individual student attendance verification.
+
+\section{Problem Statement}
+
+Manual and device-based attendance methods are time-consuming, error-prone and
+open to proxy attendance, while naive face recognition applied to classroom
+video processes every frame redundantly, struggles with small back-row faces,
+and treats every face independently, leading to duplicated identity assignments
+and false presence caused by momentary detections. There is a need for an
+automated, contactless system that can sample classroom camera streams or
+recordings, reliably detect faces under real classroom conditions (varying
+illumination, head pose, occlusion, and distance), store structured occupancy
+records by time slot, and provide a modular path toward one-to-one,
+temporally verified student attendance.
+
+\section{Objectives}
+
+The main objectives of this project are as follows:
+
+\begin{enumerate}
+  \item To design and implement a contactless classroom monitoring pipeline
+        (\textbf{CampusVision}) that consumes live RTSP camera feeds (and
+        recorded video for benchmarking) without manual roll calls or dedicated
+        attendance hardware.
+  \item To apply sparse temporal sampling and overlapping-tile YOLOv8-Face
+        detection with NMS so that distant back-row faces are detected reliably
+        at manageable computational cost.
+  \item To compare existing face-detection pipelines (MTCNN, MTCNN + FaceNet,
+        RetinaFace, and YOLOv8-Face) on real classroom video using quantitative
+        counting metrics.
+  \item To build a full-stack backend and web dashboard (FastAPI, PostgreSQL,
+        React) that aggregates headcounts by department, classroom, and lecture
+        time slot, displays live annotated frames, and supports CSV exports.
+  \item To formulate the identity-matching extension using facial embeddings,
+        bipartite matching, and multi-frame temporal verification, ensuring that
+        one student is never assigned to more than one face in the same frame.
+\end{enumerate}
+\newpage
+
+\section{Scope of the Project}
+
+The scope of this project covers the benchmarking of classroom face detectors,
+the implementation of the end-to-end \textbf{CampusVision} headcount monitoring
+application, and the architectural design of the identity-matching extension.
+
+The following points define the boundaries of the work:
+
+\begin{itemize}
+  \item \textbf{Implemented system (CampusVision):} Connects to live RTSP
+        classroom camera streams at configurable intervals (default 5~minutes),
+        runs tiled YOLOv8-Face detection, records headcounts in PostgreSQL
+        across 8 daily lecture time slots, serves the latest annotated JPEG
+        frame in memory, and provides a multi-page web dashboard for
+        monitoring, history, and analytics.
+  \item \textbf{Offline evaluation:} Benchmarks four detection pipelines on
+        20 sparsely sampled frames from a 5-minute recorded classroom video
+        (56 students) in Google Colab.
+  \item \textbf{Proposed identity extension:} Enrolment of student reference
+        embeddings, cosine-similarity computation, bipartite matching, and
+        temporal verification across sampled frames are designed as modular
+        extensions on top of the implemented detector and database pipeline.
+  \item \textbf{Out of scope:} Related tasks such as behaviour analysis,
+        emotion recognition, engagement scoring, and full institutional ERP
+        deployment are outside the scope of this project.
+  \item \textbf{Privacy:} The deployed application stores only numerical
+        headcounts and serves only the latest annotated frame in memory; it
+        does not persist raw facial images or identify individuals.
+\end{itemize}
+
+\section{Motivation}
+
+The motivation for this work comes from the gap between how classroom
+attendance and occupancy are currently recorded and what modern computer vision
+makes possible. Manual roll calls take away a noticeable part of every lecture
+and depend on student honesty, while many institutions already have IP/RTSP
+cameras installed in classrooms that remain underutilised.
+
+Using classroom cameras offers a passive, contactless alternative: students
+need not interact with any device, and a face cannot be shared like an RFID
+card or QR code. At the same time, running heavy recognition on every frame is
+wasteful, and naive per-frame matching causes duplicate assignments and missed
+back-row students. These challenges motivate combining sparse temporal sampling,
+tiled YOLOv8-Face detection, and structured time-slot analytics in
+\textbf{CampusVision}, while laying a clean architectural foundation for
+bipartite and temporally verified identity matching.
+
+% =====================================================================
+% CHAPTER 2: LITERATURE SURVEY
+% =====================================================================
+
+\chapter{Literature Survey}
+
+\section{Paper 1: Who Missed the Class? Unifying Multi-Face Detection, Tracking and Recognition in Videos}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Mao et al.
+  \item DOI: 10.1109/ICME.2014.6890334
+  \item URL: \url{https://doi.org/10.1109/ICME.2014.6890334}
+\end{itemize}
+
+\noindent\textbf{Introduction:} This early work studies how to check class attendance
+from classroom videos recorded by instructors. The authors observe that recognising
+each detected face independently ignores the fact that the same student appears in
+many consecutive frames, and that one student cannot appear twice in the same frame [1].
+
+\noindent\textbf{Proposed Solution:} Faces detected in the video, including false
+positives, are first linked into face tracklets using multi-object tracking, so that
+each tracklet holds several instances of the same individual. Recognition is then
+performed on tracklets rather than on single faces, under temporal context
+constraints that are solved jointly in a unified optimisation [1].
+
+\noindent\textbf{Results:} The method was tested on the Honda/UCSD video database and
+on real classroom scenarios, and the authors report that unifying detection,
+tracking and recognition improves attendance checking over treating the three steps
+separately [1].
+
+\noindent\textbf{Gap / Limitation:} The system was built before deep face embeddings
+became standard, so it relies on hand-crafted face representations that are less
+discriminative under pose and lighting changes. It also tracks continuously across
+the video, which is computationally expensive for long lectures [1].
+
+\noindent\textbf{Conclusion:} The paper establishes the key idea that attendance should
+be decided from evidence accumulated over time and under one-to-one constraints, which
+is the principle followed by the present project.
+
+\section{Paper 2: Development of an Automatic Class Attendance System using CNN-based Face Recognition}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Ashim Dey et al.
+  \item DOI: 10.1109/ETCCE51779.2020.9350904
+  \item URL: \url{https://doi.org/10.1109/ETCCE51779.2020.9350904}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Manual roll calls waste lecture time, so this paper
+develops a student attendance system based on convolutional neural networks that
+works on a video stream [2].
+
+\noindent\textbf{Proposed Solution:} The system covers data entry, dataset training,
+face recognition and attendance entry. It detects and recognises several faces from
+the video stream and records daily attendance automatically [2].
+
+\noindent\textbf{Results:} The authors report an average recognition accuracy of about
+92\% [2].
+
+\noindent\textbf{Gap / Limitation:} Each face is classified independently in each frame,
+so there is no safeguard against one student being matched to several faces, and no
+temporal confirmation of presence. The reported accuracy comes from a small controlled
+setting, and the system is not evaluated on difficult classroom conditions such as
+distant or occluded faces.
+
+\noindent\textbf{Conclusion:} The work shows that CNN-based recognition is practical for
+attendance, but it also illustrates the gap that frame-wise, independent recognition
+leaves open.
+
+\section{Paper 3: AttenFace: A Real Time Attendance System using Face Recognition}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Ashwin Rao
+  \item DOI: arXiv:2211.07582
+  \item URL: \url{https://arxiv.org/abs/2211.07582}
+\end{itemize}
+
+\noindent\textbf{Introduction:} AttenFace is proposed as a standalone system that
+analyses, tracks and grants attendance using face recognition, aimed at replacing the
+tedious manual attendance process in colleges [3].
+
+\noindent\textbf{Proposed Solution:} Instead of processing a continuous feed, the
+face recognition algorithm runs on classroom snapshots taken at 10-minute intervals.
+A student is marked present based on appearing in multiple snapshots during the class,
+and a minimum time in class is required, which prevents students from leaving after
+being counted. The recognition server is separated from the back-end that calculates
+attendance, so that it can be integrated with existing software such as Moodle [3].
+
+\noindent\textbf{Results:} The paper presents a system design rather than a large
+quantitative benchmark. Its main reported benefit is a substantial reduction in
+computation compared with processing the live feed directly [3].
+
+\noindent\textbf{Gap / Limitation:} Recognition on each snapshot is still performed
+independently, and no one-to-one assignment between faces and students is enforced.
+The recognition algorithm is treated as a black box, and robustness to occlusion,
+pose and small faces is not analysed in detail.
+
+\noindent\textbf{Conclusion:} AttenFace demonstrates that sparse sampling combined with
+presence in multiple snapshots is a sound basis for attendance decisions. The present
+project follows the same idea and adds a matching constraint and a more explicit
+temporal verification rule.
+
+\section{Paper 4: Deep Learning based Multi-face Recognition System for Automatic Attendance Registering in Classrooms}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Aaditya Prabal Chawla, S. Ebenezer Juliet, Ankur Suman, Aqif Khan,
+        G. Manikandan
+  \item DOI: 10.2991/978-94-6463-740-3\_18
+  \item URL: \url{https://doi.org/10.2991/978-94-6463-740-3_18}
+\end{itemize}
+
+\noindent\textbf{Introduction:} The paper is motivated by the demand for non-intrusive
+and reliable identification in educational institutions, where attendance has to be
+registered for many students at once in a live classroom [4].
+
+\noindent\textbf{Proposed Solution:} A CNN-based deep neural network model is designed
+to detect and recognise multiple student faces in a live classroom environment, using
+MTCNN for face detection and FaceNet for face recognition, as indicated by the
+paper's keywords [4].
+
+\noindent\textbf{Results:} The work demonstrates multi-face recognition in a classroom
+setting and discusses directions to improve robustness and accuracy [4].
+
+\noindent\textbf{Gap / Limitation:} The authors themselves point to the need for better
+robustness. Identification is carried out on individual frames, with no temporal
+verification across frames and no constraint that an identity can be assigned to only
+one face.
+
+\noindent\textbf{Conclusion:} The paper confirms that the MTCNN and FaceNet combination
+is a workable baseline for classroom multi-face recognition, and shows the limits of a
+frame-wise design.
+
+\section{Paper 5: Real-Time Acquisition of Video-Based Classroom Attendance Using a Hybrid Approach Based on Deep Learning and Machine Learning}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: P{\i}nar \.{I}plik\c{c}i Ekinci\u{g}lu, Serkan Keser
+  \item DOI: 10.51764/smutgd.1795569
+  \item URL: \url{https://doi.org/10.51764/smutgd.1795569}
+\end{itemize}
+
+\noindent\textbf{Introduction:} This 2025 study addresses real-time attendance
+generation from in-class video streaming, using a hybrid of deep learning and
+classical machine learning [5].
+
+\noindent\textbf{Proposed Solution:} Face candidates are first found with a
+Viola--Jones based cascade detector and classified as face or non-face by a
+convolutional neural network. Features are then extracted with HOG and LEX, several
+classifiers are used, and a majority voting scheme produces the final identity [5].
+
+\noindent\textbf{Results:} The paper reports that the hybrid multi-classifier and voting
+design can generate attendance in real time from classroom video [5].
+
+\noindent\textbf{Gap / Limitation:} Voting is performed across classifiers on the same
+face and not across time, so a single frame still decides the outcome. Hand-crafted
+features such as HOG are less discriminative than modern deep embeddings, and the
+Viola--Jones stage is known to struggle with non-frontal faces.
+
+\noindent\textbf{Conclusion:} The paper is a recent example of video-based classroom
+attendance, and supports the use of voting to improve reliability. The present project
+moves the voting idea from the classifier level to the temporal level.
+
+\section{Paper 6: Automated Attendee Recognition System for Large-Scale Social Events or Conference Gathering}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: H. B. Prajapati et al.
+  \item DOI: arXiv:2503.03330
+  \item URL: \url{https://arxiv.org/abs/2503.03330}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Manual attendance at large events such as conferences or
+weddings is inefficient and error-prone. The paper proposes an automated, camera-based
+approach for these settings [6].
+
+\noindent\textbf{Proposed Solution:} A cloud-based system uses cameras mounted at the
+entrance and exit gates. The cameras capture video continuously and send it to cloud
+services for real-time face detection and recognition. The system is designed to
+identify people even when they are not looking directly at the camera and are moving
+naturally [6].
+
+\noindent\textbf{Results:} The authors report an overall accuracy of about 90\%, with
+each video frame processed in roughly 5 seconds, and 100\% accuracy for individuals
+without facial obstructions [6].
+
+\noindent\textbf{Gap / Limitation:} The setting is event gates rather than seated
+classrooms, and the accuracy drops when faces are obstructed. Recognition is again
+done per frame, and the paper itself notes concerns about lighting, crowd density and
+privacy.
+
+\noindent\textbf{Conclusion:} The work shows that face-based attendance can be extended
+beyond classrooms using video and cloud processing, while confirming that occlusion
+and crowding remain the main difficulties.
+
+\section{Paper 7: Joint Face Detection and Alignment Using Multi-task Cas\-caded Convolu\-tional Net\-works (MTCNN)}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Kaipeng Zhang, Zhanpeng Zhang, Zhifeng Li, Yu Qiao
+  \item DOI: 10.1109/LSP.2016.2603342
+  \item URL: \url{https://doi.org/10.1109/LSP.2016.2603342}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Face detection and alignment are difficult in
+unconstrained settings because of pose, illumination and occlusion. The paper argues
+that the two tasks are related and should be learned together [7].
+
+\noindent\textbf{Proposed Solution:} MTCNN uses a cascade of three convolutional
+networks. A proposal network (P-Net) quickly generates candidate windows, a refinement
+network (R-Net) rejects many false candidates, and an output network (O-Net) gives
+the final bounding box and five facial landmarks. The tasks of face classification,
+box regression and landmark localisation are trained jointly [7].
+
+\noindent\textbf{Results:} The method achieved state-of-the-art accuracy at the time on
+the FDDB and WIDER FACE detection benchmarks and on the AFLW alignment benchmark,
+while running in real time [7].
+
+\noindent\textbf{Gap / Limitation:} The multi-scale image pyramid makes processing
+slower on high-resolution images with many faces, and the detector is weaker on very
+small or heavily occluded faces than later single-stage detectors.
+
+\noindent\textbf{Conclusion:} MTCNN remains a widely used detector and aligner for
+attendance systems because it provides the five landmarks needed to normalise a face
+before recognition.
+
+\section{Paper 8: RetinaFace: Single-Shot Multi-Level Face Localisation in the Wild}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Jiankang Deng, Jia Guo, Evangelos Ververas, Irene Kotsia,
+        Stefanos Zafeiriou
+  \item DOI: 10.1109/CVPR42600.2020.00525
+  \item URL: \url{https://doi.org/10.1109/CVPR42600.2020.00525}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Face localisation in the wild must handle large scale
+variation. The paper proposes a detector that learns several face-related tasks
+together to obtain a stronger signal for localisation [8].
+
+\noindent\textbf{Proposed Solution:} RetinaFace is a single-stage detector that
+combines face score prediction, box regression, five-point landmark regression and
+dense 3D face reconstruction, supervised with extra manual landmark annotations on
+the WIDER FACE dataset [8].
+
+\noindent\textbf{Results:} It reported state-of-the-art results on the hard subset of
+WIDER FACE, and the authors show that better localisation also improves the accuracy
+of ArcFace recognition on the IJB-C benchmark [8].
+
+\noindent\textbf{Gap / Limitation:} The strongest variants use heavy backbones, which
+increases computation, and the multi-task training requires additional landmark
+annotation effort.
+
+\noindent\textbf{Conclusion:} RetinaFace is a stronger alternative to MTCNN for dense
+scenes, and shows that detection quality directly affects recognition quality.
+
+\section{Paper 9: You Only Look Once: Unified, Real-Time Object Detection (YOLO)}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi
+  \item DOI: 10.1109/CVPR.2016.91
+  \item URL: \url{https://doi.org/10.1109/CVPR.2016.91}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Earlier object detectors repurposed classifiers and
+evaluated them over many regions of an image, which made detection slow and hard to
+optimise as a whole. The paper asks whether detection can be treated as a single
+problem solved in one pass [9].
+
+\noindent\textbf{Proposed Solution:} YOLO frames detection as a regression problem from
+image pixels directly to bounding boxes and class probabilities. A single
+convolutional network divides the image into a grid and, in one evaluation, predicts
+boxes and class scores for each grid cell, so the whole detection pipeline is a
+single network that can be trained end to end [9].
+
+\noindent\textbf{Results:} The base model runs in real time at about 45 frames per
+second, and a smaller version runs considerably faster, with competitive accuracy on
+the PASCAL VOC benchmark and fewer background false positives than region-based
+detectors [9].
+
+\noindent\textbf{Gap / Limitation:} Each grid cell predicts only a small number of boxes
+and one class, so the model has difficulty with small objects that appear close
+together and its localisation is coarser than that of slower detectors [9]. This is directly relevant to classroom video, where many small
+faces sit close together.
+
+\noindent\textbf{Conclusion:} YOLO introduced the single-pass, real-time detection
+approach that later face detectors build on, and it makes it practical to process many
+video frames quickly.
+
+\section{Paper 10: YOLO5Face: Why Reinventing a Face Detector}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Delong Qi, Weijun Tan, Qi Yao, Jingfeng Liu
+  \item DOI: 10.48550/arXiv.2105.12931 (ECCV 2022 Workshops)
+  \item URL: \url{https://arxiv.org/abs/2105.12931}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Many face detectors use designs made specifically for
+faces. The authors take the opposite view and treat face detection as a general object
+detection task, asking whether a modern general detector can be adapted rather than
+a new face detector invented [10].
+
+\noindent\textbf{Proposed Solution:} YOLO5Face is a face detector built on the YOLOv5
+object detector. The authors add a five-point facial landmark regression head and use
+the Wing loss for it, and modify the network to handle both large and small faces. A
+family of models is provided, from large models for accuracy down to lightweight
+models for embedded and mobile devices [10].
+
+\noindent\textbf{Results:} The paper reports performance on the WIDER FACE benchmark that
+matches or exceeds that of more complex purpose-built face detectors, while keeping
+the real-time speed typical of YOLO, including on small devices [10].
+
+\noindent\textbf{Gap / Limitation:} The model only detects faces and landmarks and does
+not identify them, so a separate recognition model is still required. Like other
+detectors, it finds small, blurred or heavily occluded faces less reliably, and
+benchmark results do not directly measure performance in seated classroom views.
+
+\noindent\textbf{Conclusion:} YOLO5Face shows that a fast, general-purpose YOLO detector
+can serve as a face detector with landmarks, making it a practical alternative to
+MTCNN when speed on many frames matters.
+
+\section{Paper 11: Finding Tiny Faces}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Peiyun Hu, Deva Ramanan
+  \item DOI: 10.1109/CVPR.2017.166
+  \item URL: \url{https://doi.org/10.1109/CVPR.2017.166}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Detecting small faces is a major open problem, and it is
+directly relevant to classroom cameras where students in the back rows occupy only a
+few pixels [11].
+
+\noindent\textbf{Proposed Solution:} The authors study the roles of scale, image
+resolution and context. They build scale-specific detectors, use contextual
+information around the face, and process an image pyramid so that tiny faces are
+examined at a suitable scale [11].
+
+\noindent\textbf{Results:} The approach substantially reduced error on face detection
+benchmarks, especially for small faces [11].
+
+\noindent\textbf{Gap / Limitation:} Detecting a tiny face does not make it
+recognisable. Faces with only a few pixels carry very little identity information, so
+recognition accuracy on them stays low, and image pyramids increase processing cost.
+
+\noindent\textbf{Conclusion:} The paper shows both what can be detected at long range
+and where the limit lies, which motivates verifying identity over several frames
+rather than from one low-resolution face.
+
+\section{Paper 12: FaceNet: A Unified Embedding for Face Recognition and Clustering}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Florian Schroff, Dmitry Kalenichenko, James Philbin
+  \item DOI: 10.1109/CVPR.2015.7298682
+  \item URL: \url{https://doi.org/10.1109/CVPR.2015.7298682}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Earlier deep face recognition systems relied on a
+classification layer and an intermediate bottleneck. FaceNet instead learns a direct
+mapping from a face image to a compact space where distance reflects face similarity [12].
+
+\noindent\textbf{Proposed Solution:} A deep network is trained with a triplet loss so
+that an anchor image is closer to a positive image of the same person than to a
+negative image of another person. The output is a 128-dimensional embedding, and
+verification, recognition and clustering all reduce to simple distance operations on
+these embeddings [12].
+
+\noindent\textbf{Results:} FaceNet reached 99.63\% accuracy on the Labeled Faces in the
+Wild (LFW) benchmark, which was state-of-the-art at that time [12].
+
+\noindent\textbf{Gap / Limitation:} Triplet training depends on careful triplet
+mining and large datasets, and the model was developed for mostly frontal and
+good-quality face images, so accuracy falls on surveillance-quality faces.
+
+\noindent\textbf{Conclusion:} FaceNet introduced the embedding-and-compare approach that
+makes it possible to match a face against registered students without retraining the
+model for each new student.
+
+\section{Paper 13: ArcFace: Additive Angular Margin Loss for Deep Face Recognition}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Jiankang Deng, Jia Guo, Niannan Xue, Stefanos Zafeiriou
+  \item DOI: 10.1109/CVPR.2019.00482
+  \item URL: \url{https://doi.org/10.1109/CVPR.2019.00482}
+\end{itemize}
+
+\noindent\textbf{Introduction:} The standard softmax loss does not explicitly encourage
+features of the same identity to be compact or those of different identities to be
+well separated, which limits recognition accuracy [13].
+
+\noindent\textbf{Proposed Solution:} ArcFace adds an additive angular margin to the
+angle between the feature and the target class weight on a normalised hypersphere.
+This gives a clear geometric interpretation and enforces both intra-class
+compactness and inter-class separation. The resulting 512-dimensional embeddings are
+compared with cosine similarity [13].
+
+\noindent\textbf{Results:} The authors report strong results on ten face recognition
+benchmarks, including large-scale image and video datasets, with little additional
+computational overhead [13].
+
+\noindent\textbf{Gap / Limitation:} Margin-based training assumes reasonably good image
+quality. Performance is lower on blurred, low-resolution or heavily occluded faces,
+which are common in classroom video.
+
+\noindent\textbf{Conclusion:} ArcFace is the most widely used embedding model for
+identity matching, and its cosine-similarity framework is well suited to matching
+detected faces against registered students.
+
+\section{Paper 14: AdaFace: Quality Adaptive Margin for Face Recognition}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Minchul Kim, Anil K. Jain, Xiaoming Liu
+  \item DOI: 10.1109/CVPR52688.2022.01819
+  \item URL: \url{https://doi.org/10.1109/CVPR52688.2022.01819}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Recognising low-quality faces is difficult because
+training with a fixed margin either ignores hard low-quality samples or over-emphasises
+them, as in surveillance data [14].
+
+\noindent\textbf{Proposed Solution:} AdaFace adapts the margin function to image
+quality. The feature norm is used as a proxy for image quality, so that the loss
+emphasises hard samples when quality is high and de-emphasises unrecognisable
+low-quality samples [14].
+
+\noindent\textbf{Results:} The method improved over earlier margin-based losses on
+benchmarks that include low-quality images, such as IJB-B, IJB-C, IJB-S and TinyFace [14].
+
+\noindent\textbf{Gap / Limitation:} The quality estimate is implicit and based on the
+feature norm, so it is not a reliable explicit measure of whether a face is usable, and
+very poor faces remain unrecognisable.
+
+\noindent\textbf{Conclusion:} AdaFace shows that handling image quality is central to
+surveillance-style recognition, which supports using several frames and a threshold
+to avoid trusting a single poor observation.
+
+\section{Paper 15: Deep Face Recognition: A Survey}
+
+\textbf{Publication Details:}
+\begin{itemize}
+  \item Authors: Mei Wang, Weihong Deng
+  \item DOI: 10.1016/j.neucom.2020.10.081
+  \item URL: \url{https://doi.org/10.1016/j.neucom.2020.10.081}
+\end{itemize}
+
+\noindent\textbf{Introduction:} Deep learning has transformed face recognition, and the
+number of methods, loss functions and datasets has grown quickly. The paper provides
+a comprehensive review of this development [15].
+
+\noindent\textbf{Proposed Solution:} As a survey, it organises deep face recognition
+into algorithms (network architectures and loss functions), data, and application
+scenes. It also discusses how recognition is handled under pose, age, occlusion and
+other variations [15].
+
+\noindent\textbf{Results:} The survey compares methods across benchmarks and concludes
+that deep models reach very high accuracy on constrained benchmarks while
+unconstrained, cross-pose and low-quality settings remain harder [15].
+
+\noindent\textbf{Gap / Limitation:} As a general review, it does not address the
+specific problem of attendance from classroom video, where many faces appear together
+and the same identity must not be assigned twice.
+
+\noindent\textbf{Conclusion:} The survey gives the background for the choice of
+detector, embedding and similarity measure used in this project, and highlights
+unconstrained recognition as the main remaining challenge.
+\newpage
+
+\section{Summary of Literature Survey}
+
+Table~\ref{tab:summary} summarises the key idea and the main limitation of each of the
+fifteen papers reviewed in this chapter.
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.7cm}|p{3.4cm}|p{4.3cm}|p{4.3cm}|}
+\caption{Summary of the reviewed literature.}\label{tab:summary}\\
+\hline
+\textbf{No.} & \textbf{Paper} & \textbf{Key idea} & \textbf{Main limitation} \\
+\hline
+\endfirsthead
+\hline
+\textbf{No.} & \textbf{Paper} & \textbf{Key idea} & \textbf{Main limitation} \\
+\hline
+\endhead
+\hline
+\endfoot
+1 & Mao et al.\ (2014) [1] & Links faces into tracklets and recognises them jointly under temporal constraints & Hand-crafted features; continuous tracking is costly \\
+\hline
+2 & Dey et al.\ (2020) [2] & CNN-based face recognition on a classroom video stream & Frame-wise decisions; no one-to-one constraint \\
+\hline
+3 & Rao, AttenFace (2022) [3] & Recognition on snapshots every 10 minutes; present if seen in several snapshots & Independent matching per face; recognition model treated as a black box \\
+\hline
+4 & Chawla et al.\ (2025) [4] & MTCNN and FaceNet for multi-face classroom attendance & Single-frame decisions; no temporal check \\
+\hline
+5 & Ekinci\u{g}lu and Keser (2025) [5] & Viola--Jones, CNN, HOG/LEX features and majority voting & Voting is across classifiers, not time; weak features \\
+\hline
+6 & Prajapati et al.\ (2025) [6] & Cloud face recognition at event entrance and exit gates & Event setting; accuracy drops with occlusion \\
+\hline
+7 & Zhang et al., MTCNN (2016) [7] & Three-stage cascade for joint face detection and alignment & Slow on large images; weak on tiny faces \\
+\hline
+8 & Deng et al., RetinaFace (2020) [8] & Single-stage multi-task detector with landmarks and 3D face & Heavy backbones for best accuracy \\
+\hline
+9 & Redmon et al., YOLO (2016) [9] & Detection as a single-pass regression problem in real time & Coarse localisation; struggles with small clustered objects \\
+\hline
+10 & Qi et al., YOLO5Face (2022) [10] & YOLOv5 adapted for faces with a landmark head & Detection only; no identity \\
+\hline
+11 & Hu and Ramanan, Tiny Faces (2017) [11] & Scale-specific detectors with context for small faces & Tiny faces detected but hard to recognise \\
+\hline
+12 & Schroff et al., FaceNet (2015) [12] & Triplet-loss embedding for comparing faces by distance & Mainly good-quality frontal faces \\
+\hline
+13 & Deng et al., ArcFace (2019) [13] & Additive angular margin for compact, well-separated embeddings & Weaker on blurred or occluded faces \\
+\hline
+14 & Kim et al., AdaFace (2022) [14] & Margin adapted to image quality for low-quality faces & Implicit quality estimate; very poor faces still fail \\
+\hline
+15 & Wang and Deng (2021) [15] & Survey of deep face recognition methods and challenges & Not specific to attendance from classroom video \\
+\hline
+\end{longtable}
+}
+
+% =====================================================================
+% CHAPTER 3: LITERATURE GAPS
+% =====================================================================
+
+\chapter{Literature Gaps}
+
+\section{Limitations of Existing Attendance Systems}
+
+Conventional attendance methods have well-known weaknesses. Manual roll calls and
+sign-in sheets consume lecture time, are prone to human error and are easy to misuse
+through proxy attendance. Card-based and fingerprint-based systems reduce some of this
+effort, but they need dedicated hardware, require each student to interact with a
+device, and still allow a card or credential to be shared.
+
+Face-recognition-based systems remove most of these problems, but the systems reviewed
+in Chapter 2 have limitations of their own:
+
+\begin{itemize}
+  \item \textbf{Independent decisions for each face.} Most systems recognise each
+        detected face on its own and accept the best match.
+        Nothing prevents the same registered student from being assigned to more
+        than one face in the same frame.
+  \item \textbf{Decisions from a single observation.} In several systems a student is
+        marked present from one frame, so one poor-quality or mistaken match can
+        change the record.
+  \item \textbf{Costly or weak use of time.} The system that uses time most thoroughly
+        relies on continuous tracking of faces, which is
+        computationally expensive. The system that reduces computation by sampling
+        snapshots does not constrain how faces are matched to identities.
+  \item \textbf{Weaker recognition components.} The older and hybrid systems use
+        hand-crafted features or classical detectors, which are less reliable than
+        current deep embeddings under pose and lighting changes.
+  \item \textbf{Limited evaluation in realistic classrooms.} Reported accuracies come
+        mostly from small or controlled settings, or from settings other than
+        classrooms.
+\end{itemize}
+\newpage
+
+\section{Challenges in Video-Based Attendance}
+
+Using classroom video as the input brings challenges that do not arise with posed
+photographs.
+
+\begin{itemize}
+  \item \textbf{Small and distant faces.} Students in the back rows occupy only a
+        few pixels in the frame. Detectors can find some of them, but such faces contain little identity information.
+  \item \textbf{Pose, occlusion and lighting.} Students look down at notes, turn their
+        heads, and are partly hidden by others or by objects. Illumination differs
+        across the room. These conditions make detection and recognition less
+        reliable.
+  \item \textbf{Low image quality.} Blur and low resolution reduce the quality of the
+        embeddings that are compared with the registered students.
+  \item \textbf{Volume of data.} A lecture contains a very large number of nearly
+        identical frames. Processing every frame is costly, even with fast detectors, and sampling instead requires deciding
+        which frames are enough.
+  \item \textbf{Duplicate identity assignment.} Faces that look alike, particularly
+        when blurred, can all be matched to the same registered student when each
+        face is judged independently.
+  \item \textbf{Transient detections.} A person who walks past the camera, or a
+        misleading shadow or poster, can briefly produce a match that does not reflect
+        real presence in the class.
+  \item \textbf{Privacy of biometric data.} Storing and processing student faces
+        raises privacy and data-protection concerns, which were noted in the reviewed
+        work on camera-based attendance.
+\end{itemize}
+
+\section{Identified Research Gaps}
+
+Based on the survey and the challenges above, the following gaps are identified. Each
+gap is stated as an observation from the literature and the need it creates.
+
+\begin{enumerate}
+  \item \textbf{No enforced one-to-one identity assignment.}\\
+        \textit{Observation:} Apart from the tracking-based work of Mao et al., the reviewed attendance systems pick the best match for
+        each face separately, so one student may be assigned to several faces.\\
+        \textit{Need:} A matching step that treats the faces in a frame and the
+        registered students together, and assigns each student to at most one face.
+
+  \item \textbf{Reliance on single-frame evidence.}\\
+        \textit{Observation:} Many systems record presence from one observation, which is fragile
+        when faces are small, blurred or briefly visible.\\
+        \textit{Need:} A verification rule that confirms a student across several
+        separate frames before marking presence.
+
+  \item \textbf{Trade-off between temporal evidence and computation.}\\
+        \textit{Observation:} Tracking uses time well but needs continuous processing, whereas snapshot sampling saves computation but uses
+        time only loosely.\\
+        \textit{Need:} An approach that obtains temporal confirmation from sparsely
+        sampled frames rather than from continuous tracking.
+
+  \item \textbf{No combination of sparse sampling, matching and verification.}\\
+        \textit{Observation:} Among the reviewed papers, none combines sampled frames,
+        a one-to-one assignment within each frame and multi-frame confirmation in a
+        single attendance pipeline.\\
+        \textit{Need:} An integrated pipeline that brings these three elements
+        together.
+
+  \item \textbf{Little guidance on sampling and confirmation settings.}\\
+        \textit{Observation:} The effect of the sampling interval and of the number of
+        confirmations required on missed students and false presence is not studied
+        in the reviewed work.\\
+        \textit{Need:} An evaluation that shows how these choices affect accuracy.
+
+  \item \textbf{Limited evaluation under realistic classroom conditions.}\\
+        \textit{Observation:} Reported results are often from small or controlled
+        settings or from non-classroom settings, and general detection and recognition benchmarks
+        do not measure seated, partly occluded classroom views.\\
+        \textit{Need:} Testing on classroom video that includes variation in lighting,
+        pose, occlusion and seating position.
+
+  \item \textbf{Privacy is rarely addressed in the system design.}\\
+        \textit{Observation:} The reviewed systems pay little attention to how
+        biometric data is stored, although privacy concerns are acknowledged.\\
+        \textit{Need:} A design that avoids keeping unnecessary raw facial data.
+\end{enumerate}
+
+% =====================================================================
+% CHAPTER 4: PROPOSED SOLUTION
+% =====================================================================
+
+\chapter{Proposed Solution}
+
+This chapter presents the proposed solution, linking the implemented
+\textbf{CampusVision} live classroom monitoring application with the planned
+identity-matching attendance extension. It states the objectives, justifies the
+main design decisions, describes the complete workflow, and lists the
+requirements, assumptions, and expected outcomes.
+
+\section{Objectives}
+
+The proposed solution turns classroom camera feeds (and recorded videos during
+evaluation) into structured occupancy and attendance records without any action
+from students. Its objectives are:
+
+\begin{enumerate}
+  \item To connect to live classroom RTSP camera streams (or accept recorded
+        classroom videos) without requiring roll calls or dedicated hardware.
+  \item To process a small set of representative frames at a configurable
+        interval using sparse temporal sampling.
+  \item To detect as many visible faces as possible in each sampled frame using
+        overlapping-tile YOLOv8-Face inference and NMS, including small faces
+        seated far from the camera.
+  \item To persist per-sample and time-slot-summarised headcounts in a
+        PostgreSQL database and expose live counts, annotated frames, history,
+        and analytics via a FastAPI and React web portal (\textbf{CampusVision}).
+  \item To design the identity-matching extension that extracts face embeddings,
+        enforces one-to-one assignment via bipartite matching, and confirms
+        student presence across multiple sampled frames.
+\end{enumerate}
+
+\section{Rationale}
+
+Each design decision responds to a gap identified in Chapter~3 and is supported
+by the literature or by the experiments in Chapter~8. Table~\ref{tab:rationale}
+summarises this link.
+
+\begin{table}[h]
+\centering
+\caption{Design decisions and their justification.}
+\label{tab:rationale}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.6cm}p{4.2cm}p{5.4cm}}
+\toprule
+\textbf{Gap (Chapter~3)} & \textbf{Design decision} & \textbf{Supporting evidence} \\
+\midrule
+Costly or weak use of time & Sparse temporal sampling (default 5~min live; 15~s eval) & Continuous tracking is expensive [1]; snapshot sampling reduces computation [3] \\
+Small and distant faces & Tiled YOLOv8-Face detection with NMS & Tiny faces need examination at a suitable scale [11]; YOLO-Face was the most accurate detector tested (Table~\ref{tab:detector-choice}) \\
+Privacy of biometric data & Store numerical counts and latest in-memory frame only & Avoids persisting raw student facial images in the database \\
+Independent matching per face (extension) & Embedding similarity with bipartite matching & Unconstrained FaceNet matching gave 95 identities for 56 students (30.36\% unique-count accuracy) \\
+Reliance on single-frame evidence (extension) & Temporal verification over several frames & All methods undercounted on average, and best-frame accuracy exceeded mean accuracy for every method \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Choice of detector}
+
+Four pipelines were evaluated on the same 20 frames of a classroom video with 56
+students (Chapter~8). Table~\ref{tab:detector-choice} gives the outcome and the
+resulting decision.
+
+\begin{table}[h]
+\centering
+\caption{Detectors compared and the final choice.}
+\label{tab:detector-choice}
+\small
+\begin{tabular}{lccl}
+\toprule
+\textbf{Detector} & \textbf{Mean accuracy (\%)} & \textbf{MAE} & \textbf{Decision} \\
+\midrule
+MTCNN            & 81.34 & 10.45 & Baseline \\
+MTCNN + FaceNet  & 82.95 & 9.55  & Baseline; FaceNet kept as embedding candidate \\
+RetinaFace       & 89.11 & 6.10  & Second best \\
+YOLO-Face        & 95.00 & 2.80  & \textbf{Selected as final detector} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+YOLO-Face (\texttt{yolov8l-face.pt}) was selected for \textbf{CampusVision}
+because it achieved the highest accuracy (95.00\%) and lowest error (MAE 2.80),
+and because single-stage detectors with multi-scale features handle small faces
+in crowded scenes better than the MTCNN cascade [7], [8], [10].
+
+\section{System Overview}
+
+The system is structured as modular stages. Figure~\ref{fig:workflow} shows the
+complete workflow: solid boxes represent the \textbf{implemented}
+\textbf{CampusVision} live RTSP monitoring, headcount storage, and dashboard
+pipeline, while dashed boxes represent the \textbf{proposed} identity-matching
+attendance extension.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.6cm,
+    >=Stealth,
+    box/.style={rectangle, draw, rounded corners=2pt, align=center,
+                font=\footnotesize, text width=5.6cm, minimum height=0.72cm},
+    side/.style={rectangle, draw, rounded corners=2pt, align=center,
+                 font=\footnotesize, text width=3.8cm, minimum height=0.72cm},
+    prop/.style={dashed},
+    io/.style={rectangle, draw, thick, rounded corners=6pt, align=center,
+               font=\footnotesize\bfseries, text width=5.6cm, minimum height=0.72cm}
+]
+\node[io]  (in)   {Live RTSP camera streams (or recorded video)};
+\node[box, below=of in]   (samp) {Sparse temporal sampling (interval 5--3600\,s)};
+\node[box, below=of samp] (tile) {Tiling into four overlapping tiles (65\% each)};
+\node[box, below=of tile] (det)  {YOLOv8l-Face detection on each tile};
+\node[box, below=of det]  (nms)  {Merge to full frame and NMS (IoU 0.35)};
+\node[side, right=of nms] (cnt)  {Head count capped at capacity\\PostgreSQL + React Dashboard};
+\node[box, prop, below=of nms]  (emb) {Crop faces and compute embeddings};
+\node[box, prop, below=of emb]  (sim) {Similarity matrix (faces $\times$ students)};
+\node[side, prop, left=of sim]  (enr) {Enrolment: reference embeddings};
+\node[box, prop, below=of sim]  (bip) {Bipartite matching with threshold $\tau$};
+\node[box, prop, below=of bip]  (temp){Temporal verification (matched in $\ge k$ frames)};
+\node[io, below=of temp] (out) {Individual attendance record};
+
+\draw[->] (in)   -- (samp);
+\draw[->] (samp) -- (tile);
+\draw[->] (tile) -- (det);
+\draw[->] (det)  -- (nms);
+\draw[->] (nms)  -- (cnt);
+\draw[->, dashed] (nms)  -- (emb);
+\draw[->, dashed] (emb)  -- (sim);
+\draw[->, dashed] (enr)  -- (sim);
+\draw[->, dashed] (sim)  -- (bip);
+\draw[->, dashed] (bip)  -- (temp);
+\draw[->, dashed] (temp) -- (out);
+\end{tikzpicture}
+\caption{Workflow of the CampusVision headcount system (solid) and proposed identity-matching extension (dashed).}
+\label{fig:workflow}
+\end{figure}
+
+\subsection*{Stage-wise description}
+
+Table~\ref{tab:stages} summarises the input, processing, and output of each
+stage, together with the exact configuration used in \textbf{CampusVision} and
+the Chapter~8 evaluation.
+
+\begin{table}[h]
+\centering
+\caption{Inputs, processing and outputs of each workflow stage.}
+\label{tab:stages}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{2.1cm}p{2.9cm}p{5.4cm}p{3.1cm}}
+\toprule
+\textbf{Stage} & \textbf{Input} & \textbf{Processing} & \textbf{Output} \\
+\midrule
+Stream Capture & RTSP URL per room & OpenCV FFmpeg (TCP), 5 warmup grabs, up to 3 retries & Raw BGR video frame \\
+Sampling & Live stream / video & Periodic capture (default 300\,s live; 15\,s in Chapter~8 eval) & Sampled frames \\
+Tiling & Sampled frame & Split into 4 overlapping tiles, each 65\% of frame width and height & Four tile images \\
+Detection & Tile images & \texttt{yolov8l-face.pt} at confidence 0.50, \texttt{imgsz=1280} & Boxes and scores per tile \\
+Merging & Tile detections & Map to full-frame coordinates; remove duplicates via NMS (IoU 0.35) & Face boxes; headcount $\min(N_{\text{det}}, \text{capacity})$ \\
+Persistence \& UI & Headcount \& frame & Store sample and slot summary in PostgreSQL; serve annotated JPEG and React analytics & Live dashboard, time-slot reports, CSV \\
+\midrule
+Enrolment* & Student photos & Compute one reference embedding per student (offline) & Reference embedding set \\
+Embedding* & Face boxes & Crop each face and compute its embedding & One embedding per face \\
+Similarity* & Face \& ref.\ embeddings & Cosine similarity for every face--student pair & $F \times S$ similarity matrix \\
+Matching* & Similarity matrix & One-to-one Hungarian assignment; pairs $< \tau$ rejected & Per-frame matches \\
+Verification* & All frame matches & Count frames in which each student is matched ($\ge k$) & Present / absent list \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent{\small *Stages marked with an asterisk form the proposed identity-matching extension.}
+
+\subsection*{Decision rule for identity-matching extension}
+
+Let $m_{j,t}=1$ if student $j$ is assigned to a face with similarity at least
+$\tau$ in sampled frame $t$, and $m_{j,t}=0$ otherwise. Student $j$ is marked
+present when
+\[
+  \sum_{t=1}^{N} m_{j,t} \;\ge\; k .
+\]
+The threshold $\tau$ and the confirmation count $k$ are configurable parameters
+of the proposed extension.
+
+\section{Functional Requirements}
+
+\begin{longtable}{|p{1.3cm}|p{4.0cm}|p{9.2cm}|}
+\caption{Functional requirements.}\label{tab:fr}\\
+\hline
+\textbf{ID} & \textbf{Module} & \textbf{Requirement} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Module} & \textbf{Requirement} \\
+\hline
+\endhead
+\hline
+\endfoot
+FR1  & Input        & Connect to live classroom RTSP camera streams (and support recorded video in offline evaluation). \\ \hline
+FR2  & Sampling     & Capture frames at a configurable interval (5 to 3600 seconds; default 300 seconds). \\ \hline
+FR3  & Detection    & Detect faces in each sampled frame using 4-tile YOLOv8-Face inference and merge via NMS. \\ \hline
+FR4  & Head count   & Compute classroom headcount (capped at room capacity) and annotate the latest frame. \\ \hline
+FR5  & Persistence  & Store headcount samples and slot-wise summaries (average, min, max, latest, sample count) in PostgreSQL. \\ \hline
+FR6  & Dashboard    & Display overview KPIs, department cards, classroom live views, annotated frames, records, and analytics charts. \\ \hline
+FR7  & Export       & Export daily matrix and filtered history records as CSV files. \\ \hline
+FR8  & Enrolment*   & Store a reference embedding for every registered student. \\ \hline
+FR9  & Matching*    & Compute embeddings and cosine similarity, and assign each student to at most one face per frame via bipartite matching. \\ \hline
+FR10 & Verification*& Mark a student present only when confirmed in at least $k$ sampled frames. \\
+\end{longtable}
+
+\section{Non-Functional Requirements}
+
+\begin{longtable}{|p{3.2cm}|p{11.3cm}|}
+\caption{Non-functional requirements.}\label{tab:nfr}\\
+\hline
+\textbf{Attribute} & \textbf{Requirement} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Attribute} & \textbf{Requirement} \\
+\hline
+\endhead
+\hline
+\endfoot
+Accuracy      & Keep mean counting error low and validate against known class strength. \\ \hline
+Efficiency    & Analyse only sparsely sampled frames and share RTSP captures across rooms configured with the same URL. \\ \hline
+Robustness    & Tolerate moderate variation in lighting, head pose, partial occlusion, and transient RTSP network hiccups via retries. \\ \hline
+Modularity    & Separate RTSP/YOLO inference (\texttt{model\_service.py}), REST API/ORM (\texttt{app.py}), and React UI (\texttt{App.jsx}). \\ \hline
+Usability     & Require no action from students; provide start/pause controls and interval selection in the web UI. \\ \hline
+Privacy and security & Store only numerical headcounts in PostgreSQL and keep only the latest annotated frame in memory; avoid storing raw student facial images. \\ \hline
+Portability   & Automatically use CUDA GPU when available and fall back to CPU execution seamlessly. \\
+\end{longtable}
+
+\section{Assumptions and Constraints}
+
+\subsection*{Assumptions}
+
+\begin{itemize}
+  \item Each active classroom camera is reachable over the network via RTSP
+        with sufficient resolution (e.g., $1920 \times 1080$).
+  \item Classroom capacities and daily lecture time slots (8 slots from
+        08:30~AM to 04:30~PM IST) are known and seeded in PostgreSQL.
+  \item For the identity-matching extension, every registered student has at
+        least one clear reference photograph.
+\end{itemize}
+
+\subsection*{Constraints}
+
+\begin{itemize}
+  \item \textbf{Tiny and turned faces.} Students seated far away, looking down,
+        or partly occluded may not be detected, causing undercounting.
+  \item \textbf{Head count only in current deployment.} \textbf{CampusVision}
+        reports classroom headcounts and occupancy; individual identity matching
+        is the proposed extension.
+  \item \textbf{Shared RTSP configuration.} Classrooms without a dedicated
+        \texttt{RTSP\_URL\_<ROOM\_CODE>} fall back to the default \texttt{RTSP\_URL}.
+  \item \textbf{Limited benchmark dataset.} Detector comparison in Chapter~8
+        uses 20 frames from one 56-student classroom video.
+\end{itemize}
+
+\section{Expected Outcomes}
+
+\begin{itemize}
+  \item A working full-stack monitoring portal (\textbf{CampusVision})
+        reporting live classroom headcounts, occupancy percentages, annotated
+        camera previews, and time-slot analytics.
+  \item High counting accuracy using tiled YOLOv8-Face detection (95.00\% mean
+        accuracy in Chapter~8 evaluation).
+  \item Structured historical records in PostgreSQL with CSV export support.
+  \item A modular foundation ready for integrating student photo enrolment,
+        bipartite matching, and multi-frame temporal verification.
+\end{itemize}
+
+\section{Summary}
+
+The proposed solution combines an implemented, privacy-preserving live RTSP
+classroom monitoring application (\textbf{CampusVision}) with a modular design
+for identity-based attendance verification. Chapters~5, 6, and~7 detail the
+system architecture, methodology, and implementation of the built application
+and its planned extension.
+
+% =====================================================================
+% CHAPTER 5: SYSTEM ARCHITECTURE
+% =====================================================================
+
+\chapter{System Architecture}
+
+\section{Architecture Overview}
+
+\textbf{CampusVision} follows a three-tier client--server architecture
+separating presentation, application logic with computer vision inference, and
+relational data persistence:
+
+\begin{enumerate}
+  \item \textbf{Presentation Tier (React SPA):} A single-page web application
+        built with React, Vite, Tailwind CSS, and Recharts that polls REST
+        endpoints every 3--5 seconds to display live occupancy, annotated
+        frames, historical tables, and analytics charts.
+  \item \textbf{Application and Inference Tier (FastAPI + YOLOv8-Face):} A
+        Python backend (\texttt{app.py}) exposing RESTful JSON and CSV
+        endpoints, paired with a background monitoring service
+        (\texttt{model\_service.py}) that captures RTSP frames, runs tiled
+        YOLOv8-Face inference, and writes counts to the database.
+  \item \textbf{Data Tier (PostgreSQL):} A relational database managed via
+        SQLAlchemy ORM storing departments, classrooms, cameras, lecture time
+        slots, raw headcount samples, and aggregated slot summaries.
+\end{enumerate}
+
+\section{System Components}
+
+The implemented codebase is organised into three primary modules:
+
+\begin{itemize}
+  \item \textbf{Inference Engine (\texttt{backend/model\_service.py}):}
+        Implements the \texttt{RealtimeHeadcount} singleton class managing
+        lazy YOLO model loading, thread-safe state tracking, RTSP frame
+        acquisition, tiled detection, NMS, frame annotation, and periodic
+        scheduling.
+  \item \textbf{API and Persistence Layer (\texttt{backend/app.py}):}
+        Defines six SQLAlchemy ORM tables, startup database seeding and demo
+        cleanup, time-slot resolution in \texttt{Asia/Kolkata} (IST), summary
+        recomputation, and 13 FastAPI endpoints.
+  \item \textbf{Frontend Portal (\texttt{frontend/src/App.jsx}):}
+        Provides five main views—\textit{Overview}, \textit{Departments},
+        \textit{Classroom Monitoring} (including per-room detail and live
+        controls), \textit{Headcount \& Records}, and \textit{Analytics \&
+        Reports}—proxied to the backend via Vite's \texttt{/api} proxy.
+\end{itemize}
+
+\section{Video Input and Frame Extraction}
+
+Video acquisition is handled by \texttt{RealtimeHeadcount.\_grab\_frame}.
+To ensure reliable RTSP streaming over campus networks, OpenCV's FFmpeg backend
+is configured with \texttt{rtsp\_transport;tcp}, an open timeout of
+10,000\,ms, and a read timeout of 10,000\,ms. When a capture opens, the service
+discards \texttt{WARMUP\_FRAMES = 5} buffered frames before reading the active
+frame, and retries up to \texttt{CONNECT\_RETRIES = 3} times with a
+10-second delay if a stream is temporarily unreachable. Classrooms sharing the
+same RTSP URL are grouped so that one capture and inference pass updates all
+mapped targets without redundant network load.
+
+\section{Face Detection Module}
+
+Each captured frame is processed by \texttt{RealtimeHeadcount.\_detect}:
+\begin{itemize}
+  \item The frame is divided into four overlapping tiles, each covering
+        $65\% \times 65\%$ (\texttt{TILE\_FRACTION = 0.65}) of the full image
+        dimensions, anchored at the four corners.
+  \item Each tile is passed to \texttt{yolov8l-face.pt} at inference size
+        \texttt{imgsz = 1280} and confidence threshold \texttt{DET\_CONF = 0.50}
+        (up to \texttt{max\_det = 300} detections per tile).
+  \item Bounding boxes are translated back to full-frame coordinates, and
+        duplicate detections across overlapping regions are eliminated using
+        \texttt{cv2.dnn.NMSBoxes} with \texttt{NMS\_IOU = 0.35}.
+  \item The resulting count is capped at the classroom capacity
+        ($\min(\text{detections}, \text{capacity})$). An annotated frame
+        showing green bounding boxes, confidence scores, and the
+        \texttt{Detected count/capacity} overlay is resized to at most 1280\,px
+        width, JPEG-encoded (quality 85), and cached in memory for
+        \texttt{/api/classrooms/\{rid\}/frame}.
+\end{itemize}
+
+\section{Database Schema and Persistence}
+
+Table~\ref{tab:dbschema} lists the six PostgreSQL tables defined in
+\texttt{backend/app.py}.
+
+\begin{table}[h]
+\centering
+\caption{PostgreSQL database schema in CampusVision.}
+\label{tab:dbschema}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.6cm}p{10.4cm}}
+\toprule
+\textbf{Table} & \textbf{Purpose and key columns} \\
+\midrule
+\texttt{departments} & Academic departments (\texttt{code}, \texttt{name}); seeded with 7 VJTI departments (\texttt{COMP}, \texttt{ELEC}, \texttt{CIVIL}, \texttt{MECH}, \texttt{CHEM}, \texttt{TEXT}, \texttt{PROD}). \\
+\texttt{classrooms} & Rooms linked to departments (\texttt{room\_code}, \texttt{capacity}, \texttt{is\_active}); seeded with 7 rooms (\texttt{AL001}--\texttt{AL303}, capacities 60--75). \\
+\texttt{time\_slots} & 8 daily 1-hour lecture slots from 08:30 to 16:30 IST (\texttt{slot\_number}, \texttt{start\_time}, \texttt{end\_time}). \\
+\texttt{cameras} & Camera metadata per classroom (\texttt{camera\_name}, \texttt{camera\_status}, \texttt{last\_seen\_at}). \\
+\texttt{headcount\_samples} & Individual YOLO captures (\texttt{classroom\_id}, \texttt{time\_slot\_id}, \texttt{detected\_at}, \texttt{detected\_people}, \texttt{source}). \\
+\texttt{slot\_headcount\_summary} & Aggregated per-slot, per-day metrics (\texttt{average\_count}, \texttt{maximum\_count}, \texttt{minimum\_count}, \texttt{latest\_count}, \texttt{total\_samples}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Bipartite Matching Module (Proposed Extension)}
+
+For identity-level attendance, the planned module constructs an $F \times S$
+cosine-similarity matrix between $F$ detected face embeddings in frame $t$ and
+$S$ enrolled student embeddings. Using the Hungarian algorithm on cost matrix
+$C_{i,j} = 1 - \text{sim}(f_i, s_j)$, each student is matched to at most one
+face, and pairs with similarity below threshold $\tau$ are discarded.
+
+\section{Temporal Verification Module (Proposed Extension)}
+
+Across $N$ sampled frames of a lecture slot, the temporal verification module
+aggregates per-frame assignments $m_{j,t} \in \{0,1\}$ and marks student $j$
+present only if $\sum_{t=1}^{N} m_{j,t} \ge k$, filtering out transient
+detections and single-frame false matches.
+
+\section{Attendance Decision and Output}
+
+In the implemented \textbf{CampusVision} system, each detection triggers
+\texttt{save\_model\_count}, which inserts a \texttt{headcount\_samples} row,
+marks the camera \texttt{online}, and recomputes
+\texttt{slot\_headcount\_summary} if the timestamp falls within an active
+lecture slot. The frontend presents live room status badges
+(\textit{Monitoring}, \textit{Connecting}, \textit{Monitoring Paused},
+\textit{Camera Offline}, \textit{No Recent Data}), occupancy percentages,
+over-capacity warnings, time-series charts, and downloadable CSV reports.
+
+\section{System Workflow}
+
+When an administrator clicks \textbf{Start Monitoring} on a classroom page, the
+frontend sends \texttt{POST /api/monitoring/start} with the chosen
+\texttt{interval\_seconds}. The backend spawns a daemon thread
+(\texttt{campusvision-yolo-monitor}) that loops over configured RTSP URLs,
+grabs a frame, runs tiled YOLOv8-Face detection, persists the count to
+PostgreSQL, updates the in-memory JPEG preview, and sleeps until the next
+scheduled sample interval unless paused via \texttt{POST /api/monitoring/pause}.
+
+\section{Summary}
+
+The architecture cleanly separates real-time RTSP vision inference, relational
+persistence, and web visualisation, while keeping the detection output
+interface ready for future embedding and bipartite-matching modules.
+
+% =====================================================================
+% CHAPTER 6: METHODOLOGY
+% =====================================================================
+
+\chapter{Methodology}
+
+\section{Methodology Overview}
+
+The methodology combines empirical detector benchmarking (Chapter~8) with a
+production-oriented periodic monitoring pipeline (\textbf{CampusVision}). The
+core design principle is to trade continuous frame-by-frame tracking for
+\textbf{sparse temporal sampling} paired with \textbf{high-recall tiled face
+detection}.
+
+\section{Video Acquisition and Input Processing}
+
+In live deployment, classroom IP cameras expose H.264/RTSP streams configured
+via environment variables (\texttt{RTSP\_URL\_<ROOM\_CODE>} or fallback
+\texttt{RTSP\_URL}). Frames are decoded in BGR colour space via OpenCV's
+FFmpeg wrapper over TCP to avoid UDP packet loss. In offline evaluation
+(Chapter~8), frames are read directly from a 1080p MP4 recording at 25\,fps.
+
+\section{Sparse Temporal Sampling}
+
+Processing every frame of a 60-minute lecture at 25\,fps (90,000 frames) is
+unnecessary because seated student occupancy changes slowly. In
+\textbf{CampusVision}, a monotonic timer schedules one capture every
+$\Delta t$ seconds (configurable between 5\,s and 3600\,s; default 300\,s). In
+the Chapter~8 benchmark, $\Delta t = 15$\,s was used on a 5-minute video to
+yield $N = 20$ representative frames.
+
+\section{Face Detection and Preprocessing}
+
+Full-frame $1920 \times 1080$ inference causes back-row student faces to shrink
+below the effective receptive field of standard detectors. To overcome this,
+each frame of size $(W, H)$ is partitioned into four overlapping tiles of size
+$(w_t, h_t) = (\lfloor 0.65 W \rfloor, \lfloor 0.65 H \rfloor)$ with top-left
+origins $(x, y) \in \{0, W - w_t\} \times \{0, H - h_t\}$. Each tile is
+evaluated independently by \texttt{yolov8l-face.pt} at \texttt{imgsz = 1280}
+and confidence $\ge 0.50$. All predicted boxes are offset back to global
+coordinates and merged using Non-Maximum Suppression with IoU threshold 0.35.
+
+\section{Database Aggregation and Occupancy Calculation}
+
+For each sampled count $c$ at timestamp $t_{\text{IST}}$:
+\begin{enumerate}
+  \item The active time slot $s$ is determined by checking
+        $s.\text{start\_time} \le t_{\text{IST}}.\text{time}() < s.\text{end\_time}$.
+  \item A row is inserted into \texttt{headcount\_samples} (uniquely keyed by
+        \texttt{(classroom\_id, detected\_at)}).
+  \item If $t_{\text{IST}}$ falls within a lecture slot, all samples in that
+        slot on that date are queried to recompute \texttt{average\_count},
+        \texttt{maximum\_count}, \texttt{minimum\_count}, \texttt{latest\_count},
+        and \texttt{total\_samples} in \texttt{slot\_headcount\_summary}.
+  \item Room occupancy is computed as
+        $\text{Occupancy (\%)} = \frac{\text{count}}{\text{capacity}} \times 100$.
+\end{enumerate}
+
+\section{Face Feature Extraction and Similarity (Proposed Extension)}
+
+In the planned identity extension, each NMS-filtered bounding box is cropped
+and aligned to produce a normalised $L_2$-unit embedding vector $\mathbf{e}_i$
+(e.g., via FaceNet or ArcFace). Pairwise similarity against enrolled student
+embeddings $\mathbf{r}_j$ is computed via cosine similarity:
+\[
+  \text{sim}(\mathbf{e}_i, \mathbf{r}_j) = \frac{\mathbf{e}_i \cdot \mathbf{r}_j}{\|\mathbf{e}_i\|_2 \|\mathbf{r}_j\|_2}.
+\]
+
+\section{Bipartite Matching (Proposed Extension)}
+
+To prevent one student from being assigned to multiple faces in the same frame,
+an assignment matrix $X \in \{0,1\}^{F \times S}$ is solved using the Hungarian
+algorithm to maximise total similarity subject to $\sum_j X_{i,j} \le 1$ and
+$\sum_i X_{i,j} \le 1$, retaining only matches where
+$\text{sim}(\mathbf{e}_i, \mathbf{r}_j) \ge \tau$.
+
+\section{Temporal Verification (Proposed Extension)}
+
+A student $j$ is marked present for a lecture slot only when matched in at
+least $k$ out of $N$ sampled frames ($\sum_{t=1}^N m_{j,t} \ge k$), suppressing
+momentary false positives and compensating for temporary occlusion.
+
+\section{Algorithm and Pseudocode}
+
+Algorithm~1 summarises the implemented \textbf{CampusVision} monitoring loop.
+
+\begin{quote}
+\small
+\textbf{Algorithm 1: CampusVision Periodic Classroom Headcount Monitoring}\\
+\textbf{Input:} Active cameras $\mathcal{C}$, interval $\Delta t$, model \texttt{yolov8l-face.pt}\\
+1: Group cameras in $\mathcal{C}$ by shared \texttt{rtsp\_url}\\
+2: \textbf{while} monitoring is not paused \textbf{do}\\
+3: \quad \textbf{for each} $(url, \text{targets})$ in grouped sources \textbf{do}\\
+4: \quad\quad Grab frame $I$ from $url$ via FFmpeg TCP (5 warmup grabs, up to 3 retries)\\
+5: \quad\quad Compute 4 overlapping tiles of size $0.65W \times 0.65H$ from $I$\\
+6: \quad\quad Run \texttt{yolov8l-face} ($\text{conf}=0.50$, $\text{imgsz}=1280$) on each tile\\
+7: \quad\quad Map boxes to global coordinates and apply NMS ($\text{IoU}=0.35$)\\
+8: \quad\quad Annotate $I$ with boxes and encode latest JPEG in memory\\
+9: \quad\quad \textbf{for each} room $r \in \text{targets}$ \textbf{do}\\
+10: \quad\quad\quad $c \leftarrow \min(\text{len(boxes)}, r.\text{capacity})$\\
+11: \quad\quad\quad Save $(r, c, t_{\text{IST}})$ to \texttt{headcount\_samples} and update \texttt{slot\_headcount\_summary}\\
+12: \quad Sleep until next interval $\Delta t$
+\end{quote}
+
+\section{Summary}
+
+The methodology pairs sparse temporal sampling and tiled YOLOv8-Face detection
+with deterministic time-slot aggregation, delivering reliable classroom
+headcounts today while providing a clean mathematical formulation for future
+bipartite identity verification.
+
+% =====================================================================
+% CHAPTER 7: TECHNOLOGY AND IMPLEMENTATION
+% =====================================================================
+
+\chapter{Technology and Implementation}
+
+\section{Technology Stack Overview}
+
+\textbf{CampusVision} is implemented using a Python backend for computer vision
+and REST APIs, PostgreSQL for structured persistence, and a modern React
+frontend for interactive monitoring and analytics.
+
+\section{Programming Languages and Libraries}
+
+Table~\ref{tab:techstack} lists the exact languages, frameworks, and libraries
+used in the repository.
+
+\begin{table}[h]
+\centering
+\caption{Technology stack of CampusVision.}
+\label{tab:techstack}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{3.2cm}p{4.5cm}p{6.0cm}}
+\toprule
+\textbf{Layer} & \textbf{Technology / Library} & \textbf{Role in system} \\
+\midrule
+Backend API & Python 3.11, FastAPI, Uvicorn, Pydantic & REST endpoints, validation, CORS, CSV streaming \\
+ORM \& Database & SQLAlchemy ($\ge 2.0$), \texttt{psycopg2-binary}, PostgreSQL & Schema definition, seeding, slot aggregation \\
+Computer Vision & \texttt{ultralytics} (\texttt{yolov8l-face.pt}), OpenCV, NumPy, PyTorch & RTSP capture, 4-tile inference, NMS, JPEG annotation \\
+Configuration & \texttt{python-dotenv}, \texttt{zoneinfo} & Environment loading (\texttt{backend/.env}), IST timezone \\
+Frontend UI & React 18, Vite 5, React Router 6, Tailwind CSS 3 & Multi-page SPA, routing, responsive styling \\
+Visualisation & Recharts, Lucide React & Bar, line, and donut charts; UI icons \\
+Offline Eval & Google Colab (GPU), \texttt{mtcnn}, \texttt{retina-face}, pandas, matplotlib & Comparative detector benchmarking (Chapter~8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Face Detection and Recognition Tools}
+
+The deployed backend loads \texttt{backend/models/yolov8l-face.pt} via the
+\texttt{ultralytics.YOLO} interface, automatically selecting CUDA GPU
+(\texttt{device=0}) if \texttt{torch.cuda.is\_available()} is true and falling
+back to CPU otherwise. In the Chapter~8 offline study, \texttt{mtcnn} and
+\texttt{retina-face} were additionally evaluated in Google Colab.
+
+\section{Video Processing Tools}
+
+OpenCV (\texttt{cv2.VideoCapture} with \texttt{cv2.CAP\_FFMPEG}) handles RTSP
+stream connection, warmup frame discarding, tile slicing, \texttt{cv2.dnn.NMSBoxes}
+suppression, bounding-box rendering, resizing to 1280\,px width, and JPEG
+encoding.
+
+\section{REST API Endpoints}
+
+Table~\ref{tab:endpoints} summarises the backend endpoints exposed by
+\texttt{backend/app.py}.
+
+\begin{table}[h]
+\centering
+\caption{FastAPI REST endpoints implemented in \texttt{backend/app.py}.}
+\label{tab:endpoints}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{1.4cm}p{5.2cm}p{7.1cm}}
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\
+\midrule
+\texttt{GET} & \texttt{/api/time-slots} & Lists all 8 active daily lecture time slots. \\
+\texttt{GET} & \texttt{/api/headcount/live} & Live status, current slot, and latest counts for all rooms. \\
+\texttt{GET} & \texttt{/api/classrooms}, \texttt{/api/classrooms/\{rid\}} & Lists classrooms or fetches a single classroom's live state. \\
+\texttt{GET} & \texttt{/api/classrooms/\{rid\}/frame} & Streams the latest annotated JPEG frame (\texttt{Cache-Control: no-store}). \\
+\texttt{GET} & \texttt{/api/departments}, \texttt{/api/departments/\{did\}} & Department-level classroom counts, online cameras, and totals. \\
+\texttt{GET} & \texttt{/api/headcount/classroom/\{rid\}} & Per-room slot samples and summary for a chosen date and slot. \\
+\texttt{GET} & \texttt{/api/headcount/summary} & Daily slot $\times$ classroom matrix (JSON or CSV). \\
+\texttt{GET} & \texttt{/api/headcount/history} & Paginated, filterable, sortable history (JSON or CSV). \\
+\texttt{GET} & \texttt{/api/monitoring/status} & Current background thread state and per-room stream errors. \\
+\texttt{POST} & \texttt{/api/monitoring/start} & Starts background RTSP/YOLO monitoring at \texttt{interval\_seconds}. \\
+\texttt{POST} & \texttt{/api/monitoring/pause} & Signals the background monitoring thread to pause. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Frontend Implementation}
+
+The React application (\texttt{frontend/src/App.jsx}) renders under a VJTI
+Mumbai institutional header and five-tab navigation bar:
+\begin{itemize}
+  \item \textbf{Overview:} Displays KPI cards (departments, classrooms, online
+        cameras, daily occupancy), department cards with progress bars, a
+        classroom occupancy bar chart, and live room cards.
+  \item \textbf{Departments:} Lists all 7 departments and drills down into
+        configured classrooms.
+  \item \textbf{Classroom Monitoring:} Shows all classrooms and a detailed room
+        page with date/slot selectors, live annotated camera preview,
+        \textbf{Start/Pause Monitoring} buttons, interval dropdown (1, 5, 10,
+        or 15~minutes), a sample line chart with capacity reference line, and
+        a clickable daily time-slot table.
+  \item \textbf{Headcount \& Records:} Provides multi-filter search (date range,
+        department, classroom, time slot, room search), pagination, and one-click
+        CSV export.
+  \item \textbf{Analytics \& Reports:} Renders department and classroom donut
+        charts alongside a multi-line department occupancy trend chart across
+        time slots.
+\end{itemize}
+
+\section{Hardware and Software Requirements}
+
+\begin{itemize}
+  \item \textbf{Software:} Python 3.11+, Node.js 18+ (for Vite/React),
+        PostgreSQL 14+, FFmpeg-enabled OpenCV, and \texttt{yolov8l-face.pt}.
+  \item \textbf{Hardware:} Standard multi-core CPU (with optional NVIDIA CUDA
+        GPU for faster YOLO inference) and network access to classroom RTSP
+        cameras.
+\end{itemize}
+
+\section{Summary}
+
+All backend, database, vision inference, and frontend components are integrated
+and operational, turning live RTSP classroom streams into persistent,
+visualisable occupancy records.
+
+% =====================================================================
+% CHAPTER 8: TESTING AND RESULT ANALYSIS
+% =====================================================================
+
+\chapter{Testing and Result Analysis}
+
+\section{Testing Strategy}
+
+The experimental testing in this project was aimed at one question: how reliably
+can a face detector count the students present in a classroom video? Four
+detection pipelines were evaluated on the same classroom video and the same
+sampled frames, so that the comparison is fair:
+
+\begin{enumerate}
+  \item MTCNN,
+  \item MTCNN with FaceNet embeddings,
+  \item RetinaFace, and
+  \item YOLOv8-Face.
+\end{enumerate}
+
+For every sampled frame, the number of detected faces was compared with the
+actual number of students in the class. The error in each frame was summarised
+using accuracy, mean absolute error, root mean square error and bias, as defined
+in Section~\ref{sec:metrics}. On the basis of these results, YOLOv8-Face was
+selected as the detector for the deployed \textbf{CampusVision} system.
+
+\section{Test Environment and Dataset}
+
+\subsection*{Test video}
+
+The test data is a recorded video of one real classroom with
+\textbf{56 students} present. The video is \textbf{5 minutes} long, recorded at
+\textbf{25 frames per second} (7501 frames in total) at a resolution of
+\textbf{1920 $\times$ 1080} pixels, from a single fixed classroom camera.
+
+\subsection*{Sampling}
+
+Sparse temporal sampling was used. One frame was taken every
+\textbf{15 seconds}, giving \textbf{20 sampled frames} out of 7501. The same 20
+frames were used for all four pipelines. The ground truth for each frame is the
+actual class strength, which is 56.
+
+\subsection*{Detector settings}
+
+All three detectors were run with the same frame-handling strategy. Each frame
+is split into four overlapping tiles, each covering 65\% of the frame width and
+height. Every tile is passed to the detector, the boxes are converted back to
+full-frame coordinates, and duplicate boxes in the overlap regions are removed by
+Non-Maximum Suppression (NMS) with an IoU threshold of 0.35. Tiling helps with
+the small faces of students seated far from the camera. The detector-specific
+settings are given in Table~\ref{tab:settings}.
+
+\begin{table}[h]
+\centering
+\caption{Detector settings used in the experiments.}
+\label{tab:settings}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Setting} & \textbf{MTCNN} & \textbf{RetinaFace} & \textbf{YOLO-Face} \\
+\midrule
+Model & MTCNN cascade & RetinaFace (PyTorch) & YOLOv8l-face \\
+Confidence threshold & 0.85 & 0.90 & 0.50 \\
+Tile upscaling & 1.5$\times$ & 1.5$\times$ & 1.0$\times$ \\
+NMS IoU & 0.35 & 0.35 & 0.35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+YOLO-Face resizes its input internally, so its tiles are not upscaled and the
+inference size of 1280 pixels is used instead. Its confidence threshold is lower
+because YOLO scores are generally lower than those of MTCNN and RetinaFace.
+
+\subsection*{Environment}
+
+The comparative experiments were run in Google Colab with a GPU runtime using
+Python, OpenCV, Ultralytics, \texttt{mtcnn}, \texttt{retina-face}, pandas, and
+matplotlib. The selected YOLOv8l-face configuration was then integrated into the
+\textbf{CampusVision} FastAPI and React application.
+
+\section{Functional Testing}
+
+Functional testing verified both the offline evaluation scripts and the deployed
+\textbf{CampusVision} stack:
+\begin{itemize}
+  \item \textbf{Offline pipeline:} Each of the four detection pipelines read the
+        sampled frames, produced per-frame face counts, and generated accuracy
+        reports without failure.
+  \item \textbf{CampusVision application:} Backend startup seeding creates the
+        7 departments, 7 classrooms, and 8 daily time slots in PostgreSQL and
+        cleans up any legacy \texttt{DEMO} rows. The React frontend loads all
+        views, polls live endpoints, and triggers \texttt{/api/monitoring/start}
+        and \texttt{/api/monitoring/pause} cleanly.
+\end{itemize}
+
+\section{Face Detection and Matching Results}
+
+Table~\ref{tab:counts} shows the number of faces detected by each pipeline
+against the actual count of 56. Table~\ref{tab:accuracy} shows the resulting
+accuracy and error figures.
+
+\begin{table}[h]
+\centering
+\caption{Detected face counts over 20 frames (actual students = 56).}
+\label{tab:counts}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{Highest} & \textbf{Median} & \textbf{Mean} \\
+\midrule
+MTCNN            & 49 & 46.0 & 45.5 \\
+MTCNN + FaceNet  & 51 & 46.0 & 46.5 \\
+RetinaFace       & 54 & 50.0 & 49.9 \\
+YOLO-Face        & 58 & 54.0 & 53.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Counting accuracy and error of the four methods.}
+\label{tab:accuracy}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method} & \textbf{Best (\%)} & \textbf{Median (\%)} & \textbf{Mean (\%)} &
+\textbf{MAE} & \textbf{RMSE} & \textbf{Bias} \\
+\midrule
+MTCNN            & 87.50  & 82.14 & 81.34 & 10.45 & 10.76 & $-10.45$ \\
+MTCNN + FaceNet  & 91.07  & 82.14 & 82.95 & 9.55  & 9.96  & $-9.55$  \\
+RetinaFace       & 96.43  & 89.29 & 89.11 & 6.10  & 6.38  & $-6.10$  \\
+YOLO-Face        & 100.00 & 96.43 & 95.00 & 2.80  & 3.30  & $-2.20$  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+YOLO-Face gave the best results on every measure, with a mean accuracy of
+95.00\% and a mean absolute error of only 2.80 faces. RetinaFace was second
+(89.11\%), followed by MTCNN with FaceNet (82.95\%) and MTCNN alone (81.34\%).
+
+\section{Attendance Verification Results}
+
+Since the system at present reports a head count, attendance is verified by
+checking how close the detected count is to the actual class strength.
+Table~\ref{tab:tolerance} gives the percentage of the 20 frames in which the
+count was within a given number of students of the actual value.
+
+\begin{table}[h]
+\centering
+\caption{Percentage of frames within a given error of the actual count.}
+\label{tab:tolerance}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{within $\pm$5} & \textbf{within $\pm$10} & \textbf{within $\pm$15} \\
+\midrule
+MTCNN            & 0.0\%  & 60.0\%  & 95.0\%  \\
+MTCNN + FaceNet  & 10.0\% & 70.0\%  & 95.0\%  \\
+RetinaFace       & 35.0\% & 100.0\% & 100.0\% \\
+YOLO-Face        & 90.0\% & 100.0\% & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With YOLO-Face, 90\% of the frames had a count within 5 students of the true
+value, and every frame was within 10. MTCNN, in contrast, did not get any frame
+within 5 students.
+
+\section{Effect of Sparse Frame Sampling}
+
+Only 20 frames were evaluated instead of every frame of the video, which is the
+idea behind sparse sampling. For YOLO-Face the best frame reached 100.00\% while
+the mean over all frames was 95.00\%. For RetinaFace the best frame reached
+96.43\% against a mean of 89.11\%, and for MTCNN with FaceNet 91.07\% against
+82.95\%. This spread confirms that a single sampled frame can be noticeably
+better or worse than the typical frame, justifying multi-frame sampling and
+slot-level averaging in \textbf{CampusVision}.
+
+\section{Bipartite Matching Analysis}
+
+The MTCNN with FaceNet pipeline also counted unique identities by comparing
+embeddings across frames. It reported \textbf{95 unique students} for a class of
+56, giving a unique-count accuracy of only \textbf{30.36\%}. This overcount shows
+that the same student was repeatedly given different identities in different
+frames because changes in pose, lighting, and image quality shift face
+embeddings. This result supports the need for a one-to-one bipartite assignment
+step between detected faces and registered students, which is part of the
+proposed extension rather than the current head-count deployment.
+
+\section{Temporal Verification Analysis}
+
+The detected count was below the actual count in the large majority of frames
+for all methods. A student missed in one frame because of head pose or
+occlusion may still be detected in another frame. Combining detections across
+several sampled frames—via slot averages in \textbf{CampusVision} and via the
+$\ge k$ confirmation rule in the proposed identity extension—reduces the impact
+of single-frame misses.
+
+\section{Performance Evaluation Metrics}
+\label{sec:metrics}
+
+For a frame $i$ with detected count $\hat{n}_i$ and actual count $n$, the
+following metrics were used over $N$ frames:
+
+\begin{itemize}
+  \item \textbf{Frame accuracy:}
+        $\left(1-\dfrac{|\hat{n}_i-n|}{n}\right)\times 100$. The best, median
+        and mean of this value over all frames are reported.
+  \item \textbf{Mean Absolute Error (MAE):}
+        $\dfrac{1}{N}\sum_{i=1}^{N}|\hat{n}_i-n|$.
+  \item \textbf{Root Mean Square Error (RMSE):}
+        $\sqrt{\dfrac{1}{N}\sum_{i=1}^{N}(\hat{n}_i-n)^2}$.
+  \item \textbf{Mean bias:}
+        $\dfrac{1}{N}\sum_{i=1}^{N}(\hat{n}_i-n)$. A negative value means that
+        the method undercounts on average.
+  \item \textbf{Frames within $\pm k$ students:} the percentage of frames in
+        which $|\hat{n}_i-n|\le k$, for $k=5,10,15$.
+\end{itemize}
+
+\section{Error Analysis and Limitations}
+
+All four methods show a negative mean bias, so the dominant error is
+\emph{undercounting}: students are missed more often than non-students are
+detected. For MTCNN, MTCNN with FaceNet, and RetinaFace, the MAE equals the
+magnitude of the bias, meaning they never overcounted. YOLO-Face has a mean
+bias of $-2.20$ against an MAE of 2.80, and its highest count of 58 exceeds the
+true value of 56, indicating occasional false positives in a few frames; in
+\textbf{CampusVision}, reported counts are therefore capped at the classroom's
+configured seating capacity.
+
+The main causes of missed students are tiny faces in back rows, faces turned
+away or looking down, and partial occlusion. The FaceNet result (30.36\%
+unique-count accuracy) confirms that unconstrained identity matching is not
+yet reliable without enrolled references and bipartite constraints.
+
+\section{Discussion of Results}
+
+The comparison shows a clear ordering among detectors: MTCNN undercounts by more
+than 10 students on average, RetinaFace reduces this error to about 6 students,
+and YOLOv8-Face is the most accurate with an average error below 3 students and
+100\% best-frame accuracy. These findings directly guided the choice of
+\texttt{yolov8l-face.pt} with 4-tile inference in \textbf{CampusVision}.
+
+\section{Summary of Results}
+
+\begin{itemize}
+  \item Four detection pipelines were benchmarked on 20 frames of a 56-student
+        classroom video.
+  \item YOLOv8-Face performed best with 95.00\% mean accuracy, MAE of 2.80
+        faces, and 90\% of frames within $\pm 5$ students, and was deployed in
+        \textbf{CampusVision}.
+  \item RetinaFace followed with 89.11\% mean accuracy; MTCNN and MTCNN with
+        FaceNet reached 81.34\% and 82.95\%.
+  \item Unconstrained identity counting with FaceNet gave 95 identities for 56
+        students (30.36\% accuracy), motivating future bipartite and temporal
+        verification.
+\end{itemize}
+
+% =====================================================================
+% CHAPTER 9: CONCLUSION AND FUTURE SCOPE
+% =====================================================================
+
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+
+This project set out to automate classroom attendance and occupancy monitoring
+using classroom video instead of manual roll calls or dedicated hardware.
+Through comparative benchmarking, YOLOv8-Face with 4-tile inference and NMS
+was selected over MTCNN and RetinaFace, achieving 95.00\% mean counting accuracy
+on a 56-student classroom video.
+
+This pipeline was integrated into \textbf{CampusVision}, a full-stack
+FastAPI, PostgreSQL, and React application that samples live RTSP classroom
+streams at configurable intervals, records time-slot headcounts, serves live
+annotated camera previews, and provides department- and room-level analytics
+with CSV export. While the deployed system currently provides privacy-preserving
+headcounts rather than individual student identities, its modular architecture
+establishes a solid foundation for bipartite and temporally verified identity
+matching.
+
+\section{Project Contributions}
+
+\begin{itemize}
+  \item A comparative evaluation of four face-detection pipelines (MTCNN,
+        MTCNN + FaceNet, RetinaFace, and YOLOv8-Face) on real classroom video.
+  \item \textbf{CampusVision}, an end-to-end live RTSP classroom headcount and
+        occupancy monitoring portal built with FastAPI, PostgreSQL/SQLAlchemy,
+        Ultralytics YOLOv8-Face, OpenCV, and React/Recharts.
+  \item Sparse temporal sampling combined with 4-tile inference and NMS to
+        detect small back-row faces while keeping compute manageable.
+  \item A literature survey of fifteen works and an architectural design for
+        bipartite, multi-frame identity verification.
+\end{itemize}
+
+\section{Current Limitations}
+
+\begin{itemize}
+  \item \textbf{Tiny and occluded faces.} Students seated at the back of the
+        room or looking down may still be missed by the detector.
+  \item \textbf{Head count only.} \textbf{CampusVision} currently reports
+        classroom headcounts and occupancy percentages and does not link
+        detected faces to named students.
+  \item \textbf{RTSP dependency.} Live monitoring requires network reachability
+        to classroom RTSP camera streams.
+\end{itemize}
+
+\section{Future Enhancements}
+
+\begin{itemize}
+  \item \textbf{Integration with the student photo database.} Add student
+        enrolment embeddings (e.g., ArcFace/AdaFace), Hungarian bipartite
+        matching, and $\ge k$-frame temporal verification to mark individual
+        students present or absent.
+  \item \textbf{Liveness detection.} Integrate anti-spoofing checks to prevent
+        photographs or screens from deceiving the camera.
+  \item \textbf{Edge deployment.} Optimise inference for edge devices such as
+        the Raspberry Pi or NVIDIA Jetson Nano.
+  \item \textbf{Dynamic timetable integration.} Synchronise time slots and
+        classroom allocations automatically with the university ERP system.
+\end{itemize}
+
+% =====================================================================
+% REFERENCES
+% =====================================================================
+
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

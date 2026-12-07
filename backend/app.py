@@ -200,7 +200,14 @@ def is_dept_scoped(user: dict) -> bool:
 def check_dept_access(user: dict, dept_id: Optional[int]):
     if is_dept_scoped(user) and dept_id != user["department_id"]:
         raise HTTPException(403, "Access denied: you can only view your own department's data.")
-ROOMS = [("AL001", 90), ("AL004", 90), ("AL201", 90), ("AL202", 90), ("AL207", 90), ("AL301", 90), ("AL302", 90)]
+ROOMS = [
+    ("AL001", 90, "COMP"), ("AL004", 90, "COMP"), ("AL201", 90, "COMP"),
+    ("AL202", 90, "COMP"), ("AL207", 90, "COMP"), ("AL301", 90, "COMP"), ("AL302", 90, "COMP"),
+    ("AL005", 90, "ELEC"), ("AL102", 90, "ELEC"), ("AL103", 90, "ELEC"),
+    ("AL101", 90, "CIVIL"), ("AL203", 90, "CIVIL"), ("AL204", 90, "CIVIL"),
+    ("AL205", 90, "CIVIL"), ("AL206", 90, "CIVIL"), ("AL303", 90, "CIVIL"),
+    ("AL304", 90, "CIVIL"), ("AL305", 90, "CIVIL"), ("AT105", 90, "CIVIL"), ("AT106", 90, "CIVIL"),
+]
 DEFAULT_RTSP_URL = "rtsp://172.18.116.138:554/Streaming/channels/101"
 def now_local(): return dt.datetime.now(IST)
 def rtsp_url(room_code):
@@ -251,6 +258,21 @@ def seed_users(db):
                 name=name, email=key, phone=phone, role=role,
                 department_id=dept_id, password_hash=hash_password(raw_pw), is_active=True,
             ))
+def seed_rooms(db):
+    depts = {d.code: d.id for d in db.query(Department).all()}
+    existing_rooms = {r.room_code: r for r in db.query(Classroom).all()}
+    for code, cap, dept_code in ROOMS:
+        dept_id = depts[dept_code]
+        room = existing_rooms.get(code)
+        if room:
+            room.department_id = dept_id
+            room.capacity = cap
+        else:
+            room = Classroom(department_id=dept_id, room_code=code, capacity=cap)
+            db.add(room)
+            db.flush()
+            db.add(Camera(classroom_id=room.id, camera_name=f"CAM-{code}",
+                          camera_status="offline", is_demo=False))
 def seed():
     Base.metadata.create_all(engine)
     with engine.begin() as conn:
@@ -276,6 +298,7 @@ def seed():
                     db.delete(department)
         db.flush()
         seed_users(db)
+        seed_rooms(db)
         if existing:
             for camera in db.query(Camera):
                 camera.camera_status = "offline"
@@ -285,11 +308,6 @@ def seed():
 
         for i in range(8):
             h = 8 + i; db.add(TimeSlot(slot_number=i + 1, start_time=dt.time(h, 30), end_time=dt.time(h + 1, 30)))
-        rooms = [Classroom(department_id=comp.id, room_code=c, capacity=k) for c, k in ROOMS]
-        db.add_all(rooms); db.flush()
-        for r in rooms:
-            db.add(Camera(classroom_id=r.id, camera_name=f"CAM-{r.room_code}",
-                          camera_status="offline", is_demo=False))
         db.commit()
 app = FastAPI(title="CampusVision API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
