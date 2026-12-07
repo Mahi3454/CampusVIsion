@@ -74,6 +74,12 @@ useEffect(()=>setError(false),[src])
 return <div className="camera-preview"><img src={src} alt={`Annotated live camera frame for classroom ${id}`} onLoad={()=>setError(false)} onError={()=>setError(true)} className={error?'camera-frame-hidden':''}/>
 {error&&<span>No frame yet. Start monitoring and wait for a successful RTSP capture.</span>}</div>}
 
+function MaxFramePreview({id,date,slotId,maxCount,lastUpdated}){const[error,setError]=useState(false),tok=getAuth()?.token||''
+const src=slotId?`/api/classrooms/${id}/max-frame?date=${encodeURIComponent(date)}&slot_id=${encodeURIComponent(slotId)}&u=${encodeURIComponent(lastUpdated||maxCount||'0')}&token=${encodeURIComponent(tok)}`:''
+useEffect(()=>setError(!slotId),[src,slotId])
+return <div className="camera-preview">{src&&<img src={src} alt={`Max-count frame for classroom ${id}`} onLoad={()=>setError(false)} onError={()=>setError(true)} className={error?'camera-frame-hidden':''}/>}
+{(!src||error)&&<span>{slotId?'No max-count frame saved for this slot yet.':'Select a time slot to view its saved max-count frame.'}</span>}</div>}
+
 function Room({user}){const{id}=useParams(),[q,setQ]=useSearchParams(),[iv,setIv]=useState(300),[err,setErr]=useState('')
 const date=q.get('date')||'',slot=q.get('slot')||'',T=useApi('/time-slots'),D=useApi(`/headcount/classroom/${id}?`+new URLSearchParams({...(date&&{date}),...(slot&&{slot_id:slot})}),3000)
 const MS=useApi('/monitoring/status',3000),monitorRoom=MS?.rooms?.find(room=>String(room.id)===id)
@@ -88,7 +94,10 @@ return <><div className="muted"><Link to="/rooms">← Classroom Monitoring</Link
 <div className="bar"><button onClick={()=>shift(-1)}>◀ Previous day</button><button onClick={()=>shift(1)}>Next day ▶</button><button onClick={()=>setQ(new URLSearchParams())}>Today / Current slot</button></div>
 <div className="bar"><input type="date" value={date||D.date} onChange={e=>set('date',e.target.value)}/><select value={slot} onChange={e=>set('slot',e.target.value)}><option value="">Current slot</option>{T?.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select><Badge s={r.status}/><span className="muted">{D.mode} · {D.slot?.label||'Outside Monitoring Hours'}</span></div>
 <div className="grid room-stats">{[['Latest',s?.latest],['Average',s?.average],['Maximum',s?.max],['Minimum',s?.min],['Occupancy %',s?.occupancy],['Capacity',r.capacity],['Samples',s?.samples],['Last processed',s?.last_updated?.slice(11,19)]].map(([k,v])=><div className="card" key={k}><div className="muted">{k}</div><div className="big">{v??'—'}</div></div>)}</div>
-<CameraPreview id={id} lastDetection={r.last_detection}/>
+<div className="grid md:grid-cols-2">
+  <div><div className="muted text-xs font-semibold mb-1">Live Camera Frame</div><CameraPreview id={id} lastDetection={r.last_detection}/></div>
+  <div><div className="muted text-xs font-semibold mb-1">Max-Count Frame {s?.max!=null?`(Peak: ${s.max})`:''}</div><MaxFramePreview id={id} date={D.date} slotId={D.slot?.id} maxCount={s?.max} lastUpdated={s?.last_updated}/></div>
+</div>
 {user?.role==='admin'?<div className="bar"><button className="p" onClick={()=>ctl('start',{interval_seconds:iv})}>Start Monitoring</button><button onClick={()=>ctl('pause')}>Pause Monitoring</button>
 <label className="muted">Capture interval <select value={iv} onChange={e=>setIv(+e.target.value)}>{[[60,'1 min'],[300,'5 min'],[600,'10 min'],[900,'15 min']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
 <span className="monitoring-help">Controls apply to all configured classrooms.</span><span style={{color:'#b91c1c'}}>{err}</span></div>:<p className="muted">Monitoring controls are restricted to Admin.</p>}
